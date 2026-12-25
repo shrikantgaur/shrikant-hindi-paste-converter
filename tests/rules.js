@@ -49,6 +49,7 @@ module.exports = [
 	[ 'ut+j', 'नज़र', 'ज़ (decomposed, as NFC keeps it)' ],
 	[ '[k+jhn', 'ख़रीद', 'ख़' ],
 	[ 'iM+us', 'पड़ने', 'ड़' ],
+	[ 'eq¶+r', 'मुफ़्त', 'half फ़: nukta before halant' ],
 	// Marks.
 	[ 'esa', 'में', 'ं after े' ],
 	[ 'gSa', 'हैं', 'ं after ै' ],
@@ -63,4 +64,12 @@ module.exports = [
 	[ 'nksf”k;ksa', 'दोषियों', 'Word turned " into ”: still ष' ],
 	[ '48 ?kaVs', '48 घंटे', 'digits stay 0–9 by default' ],
 	[ '¼ns[ksa½', '(देखें)', 'brackets' ],
+	// Never converted inside a Kruti Dev run.
+	[ 'ns[ksa https://example.com/a-b', 'देखें https://example.com/a-b', 'a web address' ],
+	[ 'ns[ksa www.example.com', 'देखें www.example.com', 'www address' ],
+	[ 'esy djsa news@example.com ij', 'मेल करें news@example.com पर', 'an email address' ],
+	[ 'VªSfQd @dtptraffic us', 'ट्रैफिक @dtptraffic ने', 'an @handle' ],
+	[ '#i;s', 'रुपये', '# is रु, not a hashtag' ],
+	// Half letter typed with ्र.
+	[ 'ºz', 'ह्र', 'half ह + ्र gives one halant' ],
 ];

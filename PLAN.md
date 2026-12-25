@@ -23,10 +23,10 @@ Small Hindi newspapers and news portals still type news in **Kruti Dev 010** (or
 
 1. **Slug fix.** If a draft was saved before the title was converted, WordPress built the URL from the Kruti Dev title (`/fnyyh-esa-ckfj'k/`). When the title is converted and the slug still matches the old Kruti title, make a new slug from the Unicode title. Drafts only: a published post's URL is never changed.
 2. **Every text field on the post screen.** Reporters also paste into the excerpt, tags, image caption and alt text (media modal), and Yoast / Rank Math SEO title and description. Detect Kruti Dev on paste in these plain fields too and show a small "Convert?" button next to the field (never change them silently).
-3. **Missing characters in Unicode → Kruti Dev.** Some letters have no Kruti Dev glyph (क़ ख़ ग़ ज़ ड़-variants, फ़, ऑ, ॅ, some conjuncts). Never drop them silently: use the closest glyph, then say "3 characters have no Kruti Dev form; the closest one was used" and highlight them in the output.
+3. **Missing characters in Unicode → Kruti Dev.** Some characters have no Kruti Dev form: ₹, the colon, %, ॐ, rare vowels (ऍ ऎ ऒ ॄ ऌ ॠ) and English letters (their keys are Hindi letters in Kruti Dev). Nukta letters (क़ ज़ फ़ ड़…) are fine: Kruti Dev has a nukta key. Never drop anything silently: use the closest form (₹ → रु., : → ः, ॐ → ओम्), then say "3 characters have no Kruti Dev form; the closest one was used" and highlight them in the output.
 4. **Other legacy fonts.** Recognise Chanakya, Walkman-Chanakya, Shusha and other known legacy Hindi fonts by name. Do not convert them as Kruti Dev: show "Chanakya is not supported yet" and leave the text as it is.
 5. **"Report a wrong conversion".** On the Tools page and in the popup: copies the input, the output and the plugin version to the clipboard, with the support-forum link. The plugin sends nothing by itself, so the "nothing leaves the browser" promise stays true.
-6. **Never convert code, links or addresses.** Skip code blocks, `<code>`, `<pre>`, URLs, email addresses, @handles and #hashtags, even when the detection says Kruti Dev.
+6. **Never convert code, links or addresses.** Skip code blocks, `<code>`, `<pre>`, URLs, email addresses and @handles, even when the detection says Kruti Dev. #hashtags inside a Kruti Dev run cannot be protected: `#` is रु in Kruti Dev (`#i;s` = रुपये). In plain text they lower the detection score instead.
 
 ### Not in 1.0
 
@@ -99,6 +99,15 @@ UI design (8 screens, Classic Editor included): https://claude.ai/artifact/TJLeA
 - **The corpus is written by us, from the same layout knowledge as the code.** It proves the rules and the reordering, not the table itself. Real desk files are needed before release.
 - To confirm with real files: `=` vs `=k` for त्र; the extended glyphs (`Ì Í Î Ï Ñ Ô Ö Ü È ±`); the Kruti Dev digit keys (`å ƒ „ …`); `(` as `;`; whether `–` and `—` really mean दृ and कृ (Word also uses them as dashes).
 - Risk found: Word's "Capitalize first letter of sentences" also works in Kruti Dev text and changes letters (`esa` → `Esa`, म्ें). It cannot be undone reliably; the FAQ should tell desks to switch it off, and the corpus should include such a file.
+
+### Day 2 notes (2026-12-25)
+
+- `toKruti( text )` → `{ text, missing: [ { char, index, replacement } ] }`, and `unicodeToKruti( text )` for the text alone. Reads Unicode cluster by cluster: ि goes first, reph last, ready-made conjuncts (क्ष त्र ज्ञ श्र द्ध द्य द्व क्र ट्र…), the tall ्र after ट ठ ड ढ छ, कृ दृ हृ glyphs, रु रू, ईं, quotes by position, Devanagari digits. Zero-width joiners are dropped.
+- `looksLikeKruti( text )` → 0–1, prompt at 0.5: common Kruti Dev words, Kruti Dev signs inside words, ा/ो keys, words without English vowels, the danda key; English and Hinglish words pull it down; one word alone stays under 0.5. Mostly Unicode Hindi → 0.
+- `fontKind( family )` → `kruti` (Kruti Dev / DevLys, any spelling) or `unsupported` (Chanakya, Walkman-Chanakya, Shusha, Agra, APS-DV, DV-TT, Kundli, Akruti, Shivaji, Kruti Dev 5xx–9xx) or null.
+- Kruti → Unicode keeps URLs, emails and @handles as they are.
+- Fixed: a half nukta letter (`¶+`, फ़्) came out halant-then-nukta; Unicode wants nukta first (found by the round-trip test).
+- `node tests/run.js`: 62 rules, corpus 100 %, 24 reverse cases, round trip of the 4 stories (same keys as typed) and of 192 single words (unique words from the SK ePaper Pro Hindi translation), 25 detection cases, 14 font names: all pass.
 
 ### readme FAQ to write (Day 7)
 
