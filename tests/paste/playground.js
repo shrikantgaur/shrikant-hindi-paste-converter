@@ -85,7 +85,7 @@ const blueprint = { landingPage: '/wp-admin/', preferredVersions: { php: process
 	const show = ( label, r ) => console.log( `\n== ${ label }\n blocks: ${ r.blocks }\n content: ${ r.content.slice( 0, 700 ) }\n notices: ${ r.notices.join( ' | ' ) || '(none)' }` );
 
 	await open( '/wp-admin/post-new.php' );
-	console.log( 'WP', await wp.evaluate( () => document.querySelector( '#footer-upgrade' )?.textContent || wp.data.select( 'core' ).getSite?.()?.version || '' ), '| canvas iframe:', await wp.evaluate( () => !! document.querySelector( 'iframe[name="editor-canvas"]' ) ) );
+	console.log( 'WP', await wp.evaluate( () => ( document.body.className.match( /branch-[0-9-]+/ ) || [ '?' ] )[ 0 ] ), '| canvas iframe:', await wp.evaluate( () => !! document.querySelector( 'iframe[name="editor-canvas"]' ) ) );
 	show( 'Word: Kruti + English spans, heading, bold, list, split word', await paste( fx( 'word-spans.html' ) ) );
 	await clearNotices();
 	show( 'Word: whole document in Kruti Dev (style rule only)', await paste( fx( 'word-default-font.html' ) ) );

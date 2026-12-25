@@ -18,6 +18,11 @@ final class SHPC_Editor {
 	const HANDLE = 'shpc-editor';
 
 	/**
+	 * Script handle of the toolbar items and the converter popup.
+	 */
+	const UI_HANDLE = 'shpc-editor-ui';
+
+	/**
 	 * Hook into WordPress.
 	 *
 	 * @return void
@@ -40,7 +45,7 @@ final class SHPC_Editor {
 		wp_enqueue_script(
 			self::HANDLE,
 			SHPC_URL . 'assets/js/editor.js',
-			array( SHPC_Plugin::CONVERTER_HANDLE, 'wp-data', 'wp-dom-ready', 'wp-i18n', 'wp-notices', 'wp-url' ),
+			array( SHPC_Plugin::CONVERTER_HANDLE, 'wp-a11y', 'wp-blocks', 'wp-components', 'wp-data', 'wp-dom-ready', 'wp-element', 'wp-i18n', 'wp-notices', 'wp-preferences', 'wp-url' ),
 			SHPC_VERSION,
 			array( 'in_footer' => true )
 		);
@@ -50,5 +55,16 @@ final class SHPC_Editor {
 			'window.shpcSettings = ' . wp_json_encode( SHPC_Plugin::settings() ) . ';',
 			'before'
 		);
+
+		wp_enqueue_script(
+			self::UI_HANDLE,
+			SHPC_URL . 'assets/js/editor-ui.js',
+			array( self::HANDLE, 'wp-block-editor', 'wp-blocks', 'wp-components', 'wp-data', 'wp-edit-post', 'wp-element', 'wp-commands', 'wp-i18n', 'wp-plugins', 'wp-rich-text' ),
+			SHPC_VERSION,
+			array( 'in_footer' => true )
+		);
+		wp_set_script_translations( self::UI_HANDLE, 'shrikant-hindi-paste-converter', SHPC_PATH . 'languages' );
+
+		wp_enqueue_style( self::HANDLE, SHPC_URL . 'assets/css/editor.css', array( 'wp-components' ), SHPC_VERSION );
 	}
 }

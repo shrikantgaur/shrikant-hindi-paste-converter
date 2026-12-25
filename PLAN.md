@@ -63,8 +63,8 @@ Decide after 1.0 based on support requests and downloads.
 | What | Where | Who sees it |
 |---|---|---|
 | Converter page | Tools → Hindi Converter | Everyone who can write posts |
-| Converter popup | Editor ⋮ menu → Hindi Converter | Same |
-| Toolbar items | Block toolbar ▾ menu | Same |
+| Converter popup | Editor ⋮ menu → Hindi Converter (WordPress 7.2: ⋮ → Panels → Hindi Converter), toolbar ▾ → "Open Hindi Converter…", command palette (Ctrl+K) | Same |
+| Toolbar items | Block toolbar ▾ menu: Kruti Dev → Unicode, Unicode → Kruti Dev, Open Hindi Converter… | Same |
 | Settings | Settings → Writing, "Hindi Paste Converter" section | Administrators only |
 | SK ePaper Manager link | Tools → Hindi Converter only, dismissible | Everyone on that page |
 
@@ -120,6 +120,20 @@ UI design (8 screens, Classic Editor included): https://claude.ai/artifact/TJLeA
 - Fixed: the slug was not cleared when the title was emptied before pasting; the saved title is now one of the candidates.
 - `tests/paste/playground.js` with fixtures (Word with Kruti + English spans, Word with Kruti as the default font, Google Docs, Chanakya, English, title). Passed on WP 7.2 / PHP 8.3 and WP 6.3 / PHP 7.4 with WP_DEBUG, no JS errors.
 
+### Day 4 notes (2026-12-25)
+
+- **Plain text** (WhatsApp, Notepad, any paste without a Kruti Dev font name): pasted as it is; if `looksLikeKruti()` ≥ 0.5, a card under the block asks "The text you pasted looks like Kruti Dev. Convert it to Unicode Hindi?" with a preview, Convert, Keep as is and "Always convert text that looks like Kruti Dev" (saved per user in the editor preferences, `core/preferences`). Convert puts the post back as it was before the paste and pastes the Unicode text in the same place, so only the pasted part changes (also when it was pasted inside a Unicode paragraph). The card goes away as soon as the post changes in any other way. Same card for Word pastes when the setting is "ask". Title pastes: only the pasted part of the title is converted.
+- **Other fields**: excerpt, tags, media modal alt text and caption, any text field or textarea in the sidebar and the media modal. Never changed silently: a small card "This looks like Kruti Dev text. [Convert] [Keep as is]" next to the field. Convert replaces only the pasted part, through the browser's own editing (`insertText`), so React, the media modal and Ctrl+Z see a normal edit; alt text and caption are saved by the media modal as usual.
+- **Yoast SEO** fields are Draft.js editors that ignore `insertText` and keep their own selection: the SEO title, meta description and social title/description are changed through Yoast's own data store (`updateData`, `setFacebookPreview…`, `setTwitterPreview…`), replacing only the pasted text; Yoast variables (`%%title%%`…) stay. Other Draft.js fields get no button. **Rank Math** fields are normal text fields: covered by the generic path; variables (`%title%`…) stay.
+- **Toolbar ▾**: "Kruti Dev → Unicode", "Unicode → Kruti Dev" (selected text, or the whole block when nothing is selected; bold/links kept; missing characters → snackbar), "Open Hindi Converter…".
+- **Popup**: both directions (switching carries the result over), Copy, "Insert into post" (Kruti → Unicode only, after the selected block, or at the end), the list of characters with no Kruti Dev form and their closest form, "Report a wrong conversion" (copies version + input + output, links to the support forum; nothing is sent).
+- **WordPress 7.2 moved plugin items of the ⋮ menu into ⋮ → Panels**, which reporters won't find; so the popup also opens from the toolbar ▾ menu and the command palette (Ctrl+K → "Hindi Converter").
+- Found by testing with real mouse clicks: the cards are drawn by Popover outside our own element, so the "click outside closes the card" check closed it before Convert ran. Fixed; the test helper now sends mousedown/mouseup/click like a real click.
+- Also found with real clicks: WordPress 7.2's new tag field (a combobox) empties itself when the mouse is pressed outside it, so pressing Convert lost the text. While the card is open, presses on it are kept away from other "click outside" handlers (capture listener on window) and the field keeps the focus.
+- Test runner mistake found: a zsh loop (`set -- $v`) passed "6.3 7.4" as one value, so Playground silently used the latest WordPress; the scripts now print the real `branch-*` body class. Day 3 and Day 4 tests were rerun on a confirmed WP 6.3 / PHP 7.4 and pass.
+- Copy: `execCommand('copy')` first, Clipboard API only if that fails (the API is blocked when wp-admin runs inside an iframe).
+- Tests: `tests/paste/editor-ui.js` (27 checks) passed on WP 7.2 / PHP 8.3 and WP 6.3 / PHP 7.4 with WP_DEBUG, no JS errors; Day 3's `tests/paste/playground.js` still passes. `tests/paste/seo-yoast.js` and `tests/paste/seo-rankmath.js` install the SEO plugin inside Playground (Rank Math needs its setup wizard marked done) and pass on WP 7.2.
+
 ### readme FAQ to write (Day 7)
 
 - I type in the Kruti / Remington layout. Can I type straight into WordPress? (Not yet: use Windows' "Hindi Traditional (Remington)" keyboard or Google Input Tools.)
@@ -130,6 +144,8 @@ UI design (8 screens, Classic Editor included): https://claude.ai/artifact/TJLeA
 - A word came out wrong. (Use "Report a wrong conversion" and paste it on the support forum.)
 - Does it work with Elementor / my news theme's builder? (Not in 1.0; it works in the block editor and Classic Editor.)
 - Does my text go to any server? (No. Everything runs in your browser.)
+- Where is the Hindi Converter? (Block toolbar ▾ → "Open Hindi Converter…", or Ctrl+K and type "Hindi". The ⋮ menu has it too; on WordPress 7.2 it is under ⋮ → Panels.)
+- I pasted from WhatsApp and nothing happened. (Text without a font name is only recognised when it looks like Kruti Dev; very short text may not. Use the toolbar ▾ → "Kruti Dev → Unicode".)
 - Some words come out with a broken first letter. (Word's AutoCorrect capitalised the first letter of a sentence: File → Options → Proofing → AutoCorrect Options, untick "Capitalize first letter of sentences".)
 
 ## Ground rules

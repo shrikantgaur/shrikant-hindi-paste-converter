@@ -1,0 +1,115 @@
+/* Shrikant Hindi Paste Converter: block editor. */
+
+.shpc-icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 24px;
+	height: 24px;
+	font-family: "Noto Sans Devanagari", "Nirmala UI", "Mangal", sans-serif;
+	font-size: 17px;
+	font-weight: 600;
+	line-height: 1;
+}
+
+/* "Looks like Kruti Dev. Convert it?" card under a block. */
+.shpc-ask .components-popover__content {
+	width: min(560px, calc(100vw - 32px));
+	border-radius: 4px;
+}
+
+.shpc-ask__body {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	padding: 16px 18px;
+}
+
+.shpc-ask__question {
+	margin: 0;
+	font-size: 14px;
+	font-weight: 600;
+}
+
+.shpc-ask__preview {
+	padding: 10px 12px;
+	background: #f6f7f7;
+	border-radius: 3px;
+}
+
+.shpc-ask__label {
+	margin-bottom: 4px;
+	color: #50575e;
+	font-size: 11px;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+}
+
+.shpc-ask__text,
+.shpc-modal__output.is-hindi textarea {
+	font-family: "Noto Sans Devanagari", "Nirmala UI", "Mangal", sans-serif;
+	font-size: 16px;
+	line-height: 1.7;
+}
+
+.shpc-ask__actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px;
+}
+
+.shpc-ask__actions .components-checkbox-control {
+	margin-left: 6px;
+}
+
+/* Small "Convert" card next to a plain field. */
+.shpc-field__body {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 8px 10px;
+	font-size: 13px;
+	white-space: nowrap;
+}
+
+/* Hindi Converter popup. */
+.shpc-modal {
+	width: min(680px, calc(100vw - 32px));
+}
+
+.shpc-modal__tabs {
+	display: flex;
+	gap: 8px;
+	margin-bottom: 16px;
+}
+
+.shpc-modal .components-base-control + .components-base-control {
+	margin-top: 16px;
+}
+
+.shpc-modal__missing {
+	margin: 12px 0 0;
+	color: #996800;
+}
+
+.shpc-modal__status {
+	margin: 12px 0 0;
+}
+
+.shpc-modal__actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	margin-top: 20px;
+}
+
+.shpc-modal__report {
+	margin-right: auto;
+}
+
+.shpc-modal__where {
+	color: #50575e;
+	font-size: 12px;
+}
