@@ -92,6 +92,14 @@ UI design (8 screens, Classic Editor included): https://claude.ai/artifact/TJLeA
 | 6 | Tools page (both directions, Copy, "Report a wrong conversion"); Settings → Writing section + Plugins "Settings" link; Hindi translation; PHPCS; Plugin Check; WP 6.3 → 7.2, PHP 7.4 → 8.4 with WP_DEBUG | All checks clean; a Contributor sees the converter but not the settings |
 | 7 | readme with privacy (no outbound requests) and FAQ (below), screenshots, banner + icon, the dismissible SK ePaper Manager link on the Tools page, zip, submit | Submitted to WordPress.org |
 
+### Day 1 notes (2026-12-25)
+
+- `assets/js/converter.js`: `krutiToUnicode( text, { digits } )`. Longest-match reading, half letter + `k` = full letter, ि moved after its cluster, reph moved before its syllable, Word's curly quotes turned back into the ' and " keys. Works in Node and the browser (checked in Playground: WP 7.2 / PHP 8.3 and WP 6.3 / PHP 7.4, WP_DEBUG, no errors).
+- `node tests/run.js`: 55 rules pass; corpus 4 stories, 1,028 characters, 100 %.
+- **The corpus is written by us, from the same layout knowledge as the code.** It proves the rules and the reordering, not the table itself. Real desk files are needed before release.
+- To confirm with real files: `=` vs `=k` for त्र; the extended glyphs (`Ì Í Î Ï Ñ Ô Ö Ü È ±`); the Kruti Dev digit keys (`å ƒ „ …`); `(` as `;`; whether `–` and `—` really mean दृ and कृ (Word also uses them as dashes).
+- Risk found: Word's "Capitalize first letter of sentences" also works in Kruti Dev text and changes letters (`esa` → `Esa`, म्ें). It cannot be undone reliably; the FAQ should tell desks to switch it off, and the corpus should include such a file.
+
 ### readme FAQ to write (Day 7)
 
 - I type in the Kruti / Remington layout. Can I type straight into WordPress? (Not yet: use Windows' "Hindi Traditional (Remington)" keyboard or Google Input Tools.)
@@ -102,6 +110,7 @@ UI design (8 screens, Classic Editor included): https://claude.ai/artifact/TJLeA
 - A word came out wrong. (Use "Report a wrong conversion" and paste it on the support forum.)
 - Does it work with Elementor / my news theme's builder? (Not in 1.0; it works in the block editor and Classic Editor.)
 - Does my text go to any server? (No. Everything runs in your browser.)
+- Some words come out with a broken first letter. (Word's AutoCorrect capitalised the first letter of a sentence: File → Options → Proofing → AutoCorrect Options, untick "Capitalize first letter of sentences".)
 
 ## Ground rules
 
