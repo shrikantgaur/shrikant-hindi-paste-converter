@@ -51,6 +51,12 @@ final class SHPC_Plugin {
 
 		require_once SHPC_PATH . 'includes/class-shpc-classic.php';
 		SHPC_Classic::init();
+
+		require_once SHPC_PATH . 'includes/class-shpc-settings.php';
+		SHPC_Settings::init();
+
+		require_once SHPC_PATH . 'includes/class-shpc-tools-page.php';
+		SHPC_Tools_Page::init();
 	}
 
 	/**
@@ -79,24 +85,42 @@ final class SHPC_Plugin {
 	}
 
 	/**
+	 * Allowed values of each setting; the first one is the default.
+	 *
+	 * @return array<string, string[]>
+	 */
+	public static function allowed() {
+		return array(
+			'paste'  => array( 'convert', 'ask', 'off' ),
+			'plain'  => array( 'ask', 'off' ),
+			'digits' => array( 'keep', 'devanagari' ),
+		);
+	}
+
+	/**
+	 * Clean a settings array: unknown keys dropped, unknown values replaced
+	 * by the default.
+	 *
+	 * @param mixed $input Raw value.
+	 * @return array{paste: string, plain: string, digits: string}
+	 */
+	public static function sanitize( $input ) {
+		$input    = is_array( $input ) ? $input : array();
+		$settings = array();
+		foreach ( self::allowed() as $key => $values ) {
+			$value            = isset( $input[ $key ] ) && is_scalar( $input[ $key ] ) ? sanitize_key( (string) $input[ $key ] ) : '';
+			$settings[ $key ] = in_array( $value, $values, true ) ? $value : $values[0];
+		}
+		return $settings;
+	}
+
+	/**
 	 * Settings with defaults filled in and unknown values replaced.
 	 *
 	 * @return array{paste: string, plain: string, digits: string}
 	 */
 	public static function settings() {
-		$saved    = get_option( self::OPTION, array() );
-		$saved    = is_array( $saved ) ? $saved : array();
-		$allowed  = array(
-			'paste'  => array( 'convert', 'ask', 'off' ),
-			'plain'  => array( 'ask', 'off' ),
-			'digits' => array( 'keep', 'devanagari' ),
-		);
-		$settings = array();
-		foreach ( $allowed as $key => $values ) {
-			$value            = isset( $saved[ $key ] ) ? (string) $saved[ $key ] : '';
-			$settings[ $key ] = in_array( $value, $values, true ) ? $value : $values[0];
-		}
-		return $settings;
+		return self::sanitize( get_option( self::OPTION, array() ) );
 	}
 
 	/**

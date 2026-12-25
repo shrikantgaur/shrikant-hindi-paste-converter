@@ -149,6 +149,17 @@ UI design (8 screens, Classic Editor included): https://claude.ai/artifact/TJLeA
 - **Real keyboard paste** (`tests/paste/real-paste.js`): text put on the system clipboard, then Ctrl/⌘+V, for Google Docs and WhatsApp in all three places: pass. (Chrome cleans HTML written by the Clipboard API, so Word's `<style>` rules can only be tested with synthetic paste events.)
 - `tests/paste/classic.js` (30 checks): pass on WP 7.2 / PHP 8.3 and WP 6.3 / PHP 7.4.
 
+### Day 6 notes (2026-12-25)
+
+- **Tools → Hindi Converter** (`edit_posts`, so Contributor and up): both directions (switching carries the result over), live paragraph count, list of characters with no Kruti Dev form, Clear, Copy, "Report a wrong conversion" (copies version + input + output, then links to the support forum; nothing is sent). Word/Docs HTML pasted into the empty box is converted by font name, so English stays. Admins see a link to the paste settings.
+- **Settings → Writing** section "Hindi Paste Converter" (`#shpc-settings`): Word/Docs paste = convert at once / ask / do nothing; text without a font name = ask / do nothing; digits = keep 0–9 / ०–९; who can use it. `register_setting` with `SHPC_Plugin::sanitize` (known keys only, `sanitize_key`, unknown value → default). Plugins screen "Settings" link for `manage_options`.
+- `uninstall.php` deletes `shpc_settings`. The per-user "always convert" flag lives in core's `persisted_preferences` and is left alone (it is the user's editor preferences, shared with core).
+- **Translation**: `python3 bin/i18n/build.py` → `languages/shrikant-hindi-paste-converter.pot` (shipped, 68 strings) and, from `bin/i18n/hi_IN.py`, a checked `.po` / `.mo` / per-script JSON in `bin/i18n/build/` (not shipped: WordPress.org serves translations; the `.po` is what gets imported on translate.wordpress.org). No `load_plugin_textdomain` (WordPress loads it just in time).
+- Found and fixed: an earlier scripted edit had pasted the same code block between every character of `class-shpc-plugin.php` (3.7 MB; PHPCS hung on it). Restored from git and redone with a normal edit.
+- Tests: `tests/paste/tools.js` (22 checks: Tools page, Settings save + sanitize + effect, Plugins link, hi_IN PHP + JS strings, Contributor access, delete → option gone): pass on WP 7.2 / PHP 8.3 and WP 6.3 / PHP 7.4, 0 PHP notices, 0 JS errors. Regressions after the changes: classic.js and editor-ui.js on 7.2, matrix 21/21 on WP 7.2 / PHP 8.4 and WP 6.3 / PHP 7.4: all pass. PHPCS (WordPress, PHPCompatibilityWP 7.4-) clean; unit tests pass.
+- Plugin Check (local site): no code findings. Only dev files (`.gitignore`, PLAN.md, the checklist; not in the zip) and the missing readme.txt (Day 7).
+- Zip now also leaves out `bin/`.
+
 ### readme FAQ to write (Day 7)
 
 - I type in the Kruti / Remington layout. Can I type straight into WordPress? (Not yet: use Windows' "Hindi Traditional (Remington)" keyboard or Google Input Tools.)

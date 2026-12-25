@@ -2,3 +2,5 @@
 /dist/
 /node_modules/
 __pycache__/
+/bin/i18n/build/*.mo
+/bin/i18n/build/*.json

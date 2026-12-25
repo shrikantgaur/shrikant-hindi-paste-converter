@@ -1,0 +1,303 @@
+# Shrikant Hindi Paste Converter. Copyright (C) Shri Kant Gaur. GPLv2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Shrikant Hindi Paste Converter 0.1.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/shrikant-hindi-paste-converter/\n"
+"POT-Creation-Date: 2026-12-25 05:25+0000\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Domain: shrikant-hindi-paste-converter\n"
+"PO-Revision-Date: 2026-12-25 05:25+0000\n"
+"Last-Translator: Shri Kant Gaur\n"
+"Language-Team: hi_IN\n"
+"Language: hi_IN\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: includes/class-shpc-settings.php:49
+msgid "Hindi Paste Converter"
+msgstr "हिंदी पेस्ट कन्वर्टर"
+
+#: includes/class-shpc-settings.php:60
+msgid "Pasted from Word or Google Docs"
+msgstr "Word या Google Docs से पेस्ट"
+
+#: includes/class-shpc-settings.php:62
+msgid "Convert at once, with Undo (recommended)"
+msgstr "तुरंत बदलें, Undo के साथ (सुझाया गया)"
+
+#: includes/class-shpc-settings.php:63
+msgid "Ask first"
+msgstr "पहले पूछें"
+
+#: includes/class-shpc-settings.php:64 includes/class-shpc-settings.php:72
+msgid "Do nothing"
+msgstr "कुछ न करें"
+
+#: includes/class-shpc-settings.php:68
+msgid "Text without a font name"
+msgstr "बिना फ़ॉन्ट नाम वाला टेक्स्ट"
+
+#: includes/class-shpc-settings.php:69
+msgid "WhatsApp, Notepad"
+msgstr "WhatsApp, Notepad"
+
+#: includes/class-shpc-settings.php:71
+msgid "Ask when it looks like Kruti Dev"
+msgstr "Kruti Dev जैसा लगे तो पूछें"
+
+#: includes/class-shpc-settings.php:76
+msgid "Digits"
+msgstr "अंक"
+
+#: includes/class-shpc-settings.php:78
+msgid "Keep 0–9"
+msgstr "0–9 ही रखें"
+
+#: includes/class-shpc-settings.php:79
+msgid "Hindi digits ०–९"
+msgstr "हिंदी अंक ०–९"
+
+#: includes/class-shpc-settings.php:97
+msgid "Who can use the converter"
+msgstr "कन्वर्टर कौन इस्तेमाल कर सकता है"
+
+#. translators: %s: link to Tools → Hindi Converter.
+#: includes/class-shpc-settings.php:111
+msgid "What happens when someone pastes Kruti Dev text in the editor. The converter itself is under %s."
+msgstr "एडिटर में कोई Kruti Dev टेक्स्ट पेस्ट करे तो क्या हो। कन्वर्टर ख़ुद %s में है।"
+
+#: includes/class-shpc-settings.php:112
+msgid "Tools → Hindi Converter"
+msgstr "टूल्स → हिंदी कन्वर्टर"
+
+#: includes/class-shpc-settings.php:147
+msgid "Everyone who can write posts (Contributor and up)."
+msgstr "हर वह व्यक्ति जो पोस्ट लिख सकता है (Contributor और ऊपर)।"
+
+#: includes/class-shpc-settings.php:160
+msgid "Settings"
+msgstr "सेटिंग्स"
+
+#: includes/class-shpc-tools-page.php:49 includes/class-shpc-tools-page.php:50 includes/class-shpc-tools-page.php:91 assets/js/classic.js:788 assets/js/editor-ui.js:284 assets/js/editor-ui.js:383
+msgid "Hindi Converter"
+msgstr "हिंदी कन्वर्टर"
+
+#: includes/class-shpc-tools-page.php:92
+msgid "Convert between Kruti Dev and Unicode Hindi. Everything happens in your browser: the text is not sent anywhere."
+msgstr "Kruti Dev और Unicode हिंदी के बीच बदलें। सब कुछ आपके ब्राउज़र में होता है: टेक्स्ट कहीं नहीं भेजा जाता।"
+
+#. translators: %s: link to Settings → Writing.
+#: includes/class-shpc-tools-page.php:98
+msgid "Paste options for the editor: %s"
+msgstr "एडिटर के पेस्ट विकल्प: %s"
+
+#: includes/class-shpc-tools-page.php:99
+msgid "Settings → Writing"
+msgstr "सेटिंग्स → लेखन"
+
+#: includes/class-shpc-tools-page.php:105 assets/js/classic.js:798 assets/js/editor-ui.js:288
+msgid "Direction"
+msgstr "दिशा"
+
+#: includes/class-shpc-tools-page.php:106 assets/js/classic.js:434 assets/js/classic.js:799 assets/js/editor-ui.js:131 assets/js/editor-ui.js:288
+msgid "Kruti Dev → Unicode"
+msgstr "Kruti Dev → Unicode"
+
+#: includes/class-shpc-tools-page.php:107
+msgid "Unicode → Kruti Dev (for the print desk)"
+msgstr "Unicode → Kruti Dev (प्रिंट डेस्क के लिए)"
+
+#: includes/class-shpc-tools-page.php:112 includes/class-shpc-tools-page.php:117 assets/js/classic.js:838 assets/js/classic.js:839 assets/js/editor-ui.js:290 assets/js/editor-ui.js:301
+msgid "Kruti Dev text"
+msgstr "Kruti Dev टेक्स्ट"
+
+#: includes/class-shpc-tools-page.php:112 includes/class-shpc-tools-page.php:117 assets/js/classic.js:838 assets/js/classic.js:839 assets/js/editor-ui.js:290 assets/js/editor-ui.js:301
+msgid "Unicode Hindi"
+msgstr "Unicode हिंदी"
+
+#: includes/class-shpc-tools-page.php:114
+msgid "Paste from Word, WhatsApp or anywhere"
+msgstr "Word, WhatsApp या कहीं से भी पेस्ट करें"
+
+#: includes/class-shpc-tools-page.php:124
+msgid "Clear"
+msgstr "साफ़ करें"
+
+#: includes/class-shpc-tools-page.php:125 assets/js/classic.js:823 assets/js/editor-ui.js:340
+msgid "Copy"
+msgstr "कॉपी करें"
+
+#: includes/class-shpc-tools-page.php:126 assets/js/classic.js:821 assets/js/editor-ui.js:330
+msgid "Report a wrong conversion"
+msgstr "ग़लत बदलाव की रिपोर्ट करें"
+
+#: includes/class-shpc-tools-page.php:129
+msgid "The converter needs JavaScript."
+msgstr "कन्वर्टर के लिए JavaScript ज़रूरी है।"
+
+#: assets/js/classic.js:90 assets/js/editor-ui.js:72 assets/js/tools.js:56
+msgid "%1$d character has no Kruti Dev form; the closest one was used: %2$s"
+msgid_plural "%1$d characters have no Kruti Dev form; the closest one was used: %2$s"
+msgstr[0] "%1$d अक्षर का Kruti Dev रूप नहीं है; सबसे क़रीबी इस्तेमाल हुआ: %2$s"
+msgstr[1] "%1$d अक्षरों का Kruti Dev रूप नहीं है; सबसे क़रीबी इस्तेमाल हुए: %2$s"
+
+#: assets/js/classic.js:150 assets/js/editor.js:266
+msgid "Preview"
+msgstr "पूर्वावलोकन"
+
+#: assets/js/classic.js:185 assets/js/editor.js:276
+msgid "Always convert text that looks like Kruti Dev"
+msgstr "Kruti Dev जैसा टेक्स्ट हमेशा बदलें"
+
+#: assets/js/classic.js:195
+msgid "Dismiss this notice."
+msgstr "यह सूचना हटाएँ।"
+
+#. translators: %d: number of paragraphs.
+#: assets/js/classic.js:239
+msgid "Kruti Dev text converted to Unicode Hindi (%d paragraph)."
+msgid_plural "Kruti Dev text converted to Unicode Hindi (%d paragraphs)."
+msgstr[0] "Kruti Dev टेक्स्ट Unicode हिंदी में बदला गया (%d पैराग्राफ़)।"
+msgstr[1] "Kruti Dev टेक्स्ट Unicode हिंदी में बदला गया (%d पैराग्राफ़)।"
+
+#: assets/js/classic.js:242 assets/js/classic.js:664 assets/js/editor.js:166
+msgid "Kruti Dev text converted to Unicode Hindi."
+msgstr "Kruti Dev टेक्स्ट Unicode हिंदी में बदला गया।"
+
+#: assets/js/classic.js:253 assets/js/editor.js:362
+msgid "The text you pasted is in Kruti Dev. Convert it to Unicode Hindi?"
+msgstr "आपका पेस्ट किया टेक्स्ट Kruti Dev में है। Unicode हिंदी में बदलें?"
+
+#: assets/js/classic.js:254
+msgid "This text looks like Kruti Dev. Convert it to Unicode Hindi?"
+msgstr "यह टेक्स्ट Kruti Dev जैसा लगता है। Unicode हिंदी में बदलें?"
+
+#. translators: %s: font name, e.g. Chanakya.
+#: assets/js/classic.js:266 assets/js/editor.js:528
+msgid "Text in the %s font was pasted as it is. This font is not supported yet."
+msgstr "%s फ़ॉन्ट का टेक्स्ट जैसा था वैसा पेस्ट हुआ। यह फ़ॉन्ट अभी समर्थित नहीं है।"
+
+#: assets/js/classic.js:305 assets/js/classic.js:476 assets/js/classic.js:667 assets/js/editor.js:172
+msgid "Undo"
+msgstr "पूर्ववत करें"
+
+#. translators: %s: keyboard shortcut, Ctrl+Z or ⌘Z.
+#: assets/js/classic.js:307 assets/js/classic.js:484
+msgid "or press %s"
+msgstr "या %s दबाएँ"
+
+#: assets/js/classic.js:359 assets/js/classic.js:509 assets/js/editor.js:272 assets/js/fields.js:219
+msgid "Convert"
+msgstr "बदलें"
+
+#: assets/js/classic.js:374 assets/js/classic.js:522 assets/js/editor.js:273 assets/js/fields.js:223
+msgid "Keep as is"
+msgstr "जैसा है रहने दें"
+
+#: assets/js/classic.js:431
+msgid "Hindi: works on the selection, or on everything if nothing is selected"
+msgstr "हिंदी: चुने हुए टेक्स्ट पर, या कुछ न चुना हो तो सब पर"
+
+#: assets/js/classic.js:435 assets/js/classic.js:800 assets/js/editor-ui.js:135 assets/js/editor-ui.js:288
+msgid "Unicode → Kruti Dev"
+msgstr "Unicode → Kruti Dev"
+
+#: assets/js/classic.js:436 assets/js/editor-ui.js:148 assets/js/editor-ui.js:154
+msgid "Open Hindi Converter…"
+msgstr "हिंदी कन्वर्टर खोलें…"
+
+#: assets/js/classic.js:595
+msgid "This post’s URL was made from the Kruti Dev title. It was not changed, so old links keep working. You can edit it with the Edit button next to the permalink."
+msgstr "इस पोस्ट का URL Kruti Dev शीर्षक से बना था। इसे बदला नहीं गया, ताकि पुराने लिंक चलते रहें। पर्मालिंक के पास Edit बटन से आप इसे बदल सकते हैं।"
+
+#: assets/js/classic.js:792
+msgid "Close"
+msgstr "बंद करें"
+
+#: assets/js/classic.js:822
+msgid "Inserted where the cursor is."
+msgstr "कर्सर की जगह डाला गया।"
+
+#: assets/js/classic.js:824 assets/js/editor-ui.js:353
+msgid "Insert into post"
+msgstr "पोस्ट में डालें"
+
+#: assets/js/classic.js:879 assets/js/editor-ui.js:311 assets/js/tools.js:207
+msgid "Copied."
+msgstr "कॉपी हो गया।"
+
+#: assets/js/classic.js:903 assets/js/editor-ui.js:316 assets/js/tools.js:231
+msgid "Copied the text, the result and the plugin version. Paste it into a new topic on the support forum and write the right text: "
+msgstr "टेक्स्ट, नतीजा और प्लगइन वर्ज़न कॉपी हो गया। इसे सपोर्ट फ़ोरम पर नए टॉपिक में पेस्ट करें और सही टेक्स्ट लिखें: "
+
+#: assets/js/classic.js:904 assets/js/editor-ui.js:317 assets/js/tools.js:236
+msgid "Support forum"
+msgstr "सपोर्ट फ़ोरम"
+
+#: assets/js/classic.js:956
+msgid "Kruti → Unicode"
+msgstr "Kruti → Unicode"
+
+#: assets/js/classic.js:962
+msgid "Convert Kruti Dev text to Unicode Hindi: the selection, or every paragraph that looks like Kruti Dev"
+msgstr "Kruti Dev टेक्स्ट को Unicode हिंदी में बदलें: चुना हुआ हिस्सा, या हर वह पैराग्राफ़ जो Kruti Dev जैसा लगे"
+
+#: assets/js/editor-ui.js:306
+msgid "Copy this into a document set in the Kruti Dev 010 font."
+msgstr "इसे Kruti Dev 010 फ़ॉन्ट वाले डॉक्यूमेंट में कॉपी करें।"
+
+#: assets/js/editor-ui.js:332
+msgid "Inserted after the selected block."
+msgstr "चुने हुए ब्लॉक के बाद डाला गया।"
+
+#: assets/js/editor-ui.js:332
+msgid "Inserted at the end of the post."
+msgstr "पोस्ट के अंत में डाला गया।"
+
+#: assets/js/editor-ui.js:372
+msgid "Hindi Converter (Kruti Dev ↔ Unicode)"
+msgstr "हिंदी कन्वर्टर (Kruti Dev ↔ Unicode)"
+
+#: assets/js/editor.js:75
+msgid "This post’s URL was made from the Kruti Dev title. It was not changed, so old links keep working. You can edit it under URL in the post settings."
+msgstr "इस पोस्ट का URL Kruti Dev शीर्षक से बना था। इसे बदला नहीं गया, ताकि पुराने लिंक चलते रहें। पोस्ट सेटिंग्स में URL के नीचे आप इसे बदल सकते हैं।"
+
+#: assets/js/editor.js:363
+msgid "The text you pasted looks like Kruti Dev. Convert it to Unicode Hindi?"
+msgstr "आपका पेस्ट किया टेक्स्ट Kruti Dev जैसा लगता है। Unicode हिंदी में बदलें?"
+
+#: assets/js/fields.js:307
+msgid "This is Kruti Dev text."
+msgstr "यह Kruti Dev टेक्स्ट है।"
+
+#: assets/js/fields.js:307
+msgid "This looks like Kruti Dev text."
+msgstr "यह Kruti Dev टेक्स्ट लगता है।"
+
+#. translators: %d: number of paragraphs.
+#: assets/js/tools.js:86
+msgid "%d paragraph"
+msgid_plural "%d paragraphs"
+msgstr[0] "%d पैराग्राफ़"
+msgstr[1] "%d पैराग्राफ़"
+
+#. translators: %s: font name, e.g. Chanakya.
+#: assets/js/tools.js:181
+msgid "This text is in the %s font, which is not supported yet. It is converted as if it were Kruti Dev and will not be right."
+msgstr "यह टेक्स्ट %s फ़ॉन्ट में है, जो अभी समर्थित नहीं है। इसे Kruti Dev मानकर बदला गया है, सही नहीं आएगा।"
+
+#: assets/js/tools.js:213
+msgid "Paste the text that came out wrong first."
+msgstr "पहले वह टेक्स्ट पेस्ट करें जो ग़लत बदला।"
+
+#. Plugin name.
+#: shrikant-hindi-paste-converter.php
+msgid "Shrikant Hindi Paste Converter"
+msgstr "Shrikant Hindi Paste Converter"
+
+#. Plugin description.
+#: shrikant-hindi-paste-converter.php
+msgid "Paste Kruti Dev text from Word into WordPress and it becomes Unicode Hindi. Converts both ways, right in your browser."
+msgstr "Word से Kruti Dev टेक्स्ट WordPress में पेस्ट करें, वह Unicode हिंदी बन जाएगा। दोनों तरफ़ बदलता है, आपके ब्राउज़र में ही।"
+
