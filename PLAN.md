@@ -1,6 +1,6 @@
 # Shrikant Hindi Paste Converter – plan
 
-Display name (readme): **Shrikant Hindi Paste Converter – Kruti Dev to Unicode**
+Display name (readme): **Shrikant Hindi Paste Converter** for the submission (Plugin Check warns when it differs from the header); "Kruti Dev to Unicode" is in the short description and tags. Add " – Kruti Dev to Unicode" to the readme title after approval if wanted.
 Plugin header name: **Shrikant Hindi Paste Converter** (so the slug the reviewers assign stays short)
 Slug / folder / text domain: `shrikant-hindi-paste-converter` (free on WordPress.org, checked 2026-12-25)
 Prefix: `SHPC_` / `shpc_` · Requires at least 6.3 · Requires PHP 7.4 · GPLv2 or later · free on WordPress.org
@@ -159,6 +159,24 @@ UI design (8 screens, Classic Editor included): https://claude.ai/artifact/TJLeA
 - Tests: `tests/paste/tools.js` (22 checks: Tools page, Settings save + sanitize + effect, Plugins link, hi_IN PHP + JS strings, Contributor access, delete → option gone): pass on WP 7.2 / PHP 8.3 and WP 6.3 / PHP 7.4, 0 PHP notices, 0 JS errors. Regressions after the changes: classic.js and editor-ui.js on 7.2, matrix 21/21 on WP 7.2 / PHP 8.4 and WP 6.3 / PHP 7.4: all pass. PHPCS (WordPress, PHPCompatibilityWP 7.4-) clean; unit tests pass.
 - Plugin Check (local site): no code findings. Only dev files (`.gitignore`, PLAN.md, the checklist; not in the zip) and the missing readme.txt (Day 7).
 - Zip now also leaves out `bin/`.
+
+### Day 7 notes (2026-12-25)
+
+- Version **1.0.0** (header, `SHPC_VERSION`, `converter.version`, .pot).
+- `readme.txt`: description, settings, installation, 14 FAQ items (all from the list below plus server/fonts/print desk/uninstall), Privacy (no requests, no cookies; what is stored), 7 screenshots, changelog. Short description 133 characters.
+- **SK ePaper Manager note** on Tools → Hindi Converter only: `notice inline is-dismissible`, hidden when SK ePaper Manager is active (`SK_EPAPER_VERSION`). Admins get the Add Plugins search link, others the WordPress.org page. × saves `shpc_hide_epaper_note` user meta through AJAX with nonce + `edit_posts`; uninstall removes that meta for all users.
+- `sh bin/build-zip.sh` → `dist/shrikant-hindi-paste-converter-1.0.0.zip` (31 files; rebuilds the .pot; stops if Version ≠ Stable tag; leaves out bin, tests, wporg-assets, plan files).
+- `wporg-assets/`: screenshot-1…7.png (taken in Playground on WP 7.2 by `tests/screenshots.js`, 2560×1600), banner-772x250 / 1544x500, icon-128 / 256 (`tests/art.js`). These go to SVN `/assets` after approval, not into the zip.
+- Plugin Check on a clean Playground site (WP 7.2) with only the zip installed: **no errors, no warnings** (after the readme name was made the same as the header).
+- `tests/paste/tools.js` now 29 checks (note shown, closed for good, bad nonce refused, Contributor link, meta removed on delete): pass on WP 7.2 / PHP 8.4 and WP 6.3 / PHP 7.4.
+- **Found while taking screenshots:** a 9-word WhatsApp line without the danda (`dy lqcg ls iwjs 'kgj esa ckny Nk, jgsaxs`) scores 0.44, under the 0.5 ask threshold; with a full sentence and `A` it is 0.93. Covered by the FAQ ("very short text may not"), but worth tuning in 1.0.1 with real WhatsApp messages from a desk.
+- Seen: WordPress core cuts long Hindi slugs at 200 encoded bytes (`दिल्ली-में-अगले-दो-दिन-बार`). Core behaviour, not ours; a possible FAQ item.
+
+### Submitting (the user does this)
+
+1. https://wordpress.org/plugins/developers/add/ → upload `dist/shrikant-hindi-paste-converter-1.0.0.zip`.
+2. Check the slug shown on the review page is `shrikant-hindi-paste-converter`. If it differs, rename folder, main file, text domain and .pot before anything else (see the checklist).
+3. After approval: SVN trunk + tags/1.0.0 from the zip contents, `wporg-assets/*` into `/assets`; import `bin/i18n/build/shrikant-hindi-paste-converter-hi_IN.po` on translate.wordpress.org.
 
 ### readme FAQ to write (Day 7)
 

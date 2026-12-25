@@ -19,6 +19,7 @@ add_action( 'init', function () {
 		$t = $_GET['shpc_t'];
 		if ( 'opt' === $t ) { wp_send_json( get_option( 'shpc_settings', 'GONE' ) ); }
 		if ( 'as' === $t ) { $u = get_user_by( 'login', $_GET['u'] ); wp_clear_auth_cookie(); wp_set_current_user( $u->ID ); wp_set_auth_cookie( $u->ID ); wp_safe_redirect( admin_url( $_GET['to'] ) ); exit; }
+		if ( 'meta' === $t ) { global $wpdb; wp_send_json( (int) $wpdb->get_var( "SELECT COUNT(*) FROM $wpdb->usermeta WHERE meta_key = 'shpc_hide_epaper_note'" ) ); }
 		if ( 'lang' === $t ) { update_user_meta( get_current_user_id(), 'locale', $_GET['l'] ); wp_send_json( 'ok' ); }
 	}
 }, 1 );`;
@@ -71,6 +72,16 @@ const check = ( label, ok, extra ) => { if ( ! ok ) fails++; console.log( ( ok ?
 		h1: document.querySelector( '.shpc-tools h1' ).textContent,
 	} ) );
 	check( 'Tools menu item, page title, link to Settings → Writing for admin', r.menu && r.settingsLink && r.h1 === 'Hindi Converter', JSON.stringify( r ) );
+
+	r = await wp.evaluate( () => { const n = document.querySelector( '.shpc-epaper-note' ); return n && { text: n.textContent.replace( /\s+/g, ' ' ).trim(), href: n.querySelector( 'p a' ).getAttribute( 'href' ), x: !! n.querySelector( '.notice-dismiss' ) }; } );
+	check( 'SK ePaper note on the Tools page, with Add Plugins link and ×', r && /SK ePaper Manager/.test( r.text ) && /plugin-install\.php\?s=sk-epaper-manager/.test( r.href ) && r.x, JSON.stringify( r ) );
+	await wp.click( '.shpc-epaper-note .notice-dismiss' );
+	await page.waitForTimeout( 1500 );
+	await go( tools );
+	r = await wp.evaluate( () => !! document.querySelector( '.shpc-epaper-note' ) );
+	check( 'closed note stays closed after reload', ! r, r );
+	r = await wp.evaluate( async () => ( await fetch( ajaxurl, { method: 'POST', credentials: 'same-origin', body: new URLSearchParams( { action: 'shpc_dismiss_epaper_note', _ajax_nonce: 'bad' } ) } ) ).status );
+	check( 'closing without a valid nonce is refused', r === 403, r );
 
 	await wp.fill( '#shpc-input', KRUTI + '\n\nnwljk iSjkxzkQ' );
 	r = await wp.evaluate( () => ( { out: document.getElementById( 'shpc-output' ).value, count: document.getElementById( 'shpc-count' ).textContent } ) );
@@ -182,7 +193,11 @@ const check = ( label, ok, extra ) => { if ( ! ok ) fails++; console.log( ( ok ?
 		user: ( document.querySelector( '#wp-admin-bar-my-account .display-name' ) || {} ).textContent,
 		tool: !! document.getElementById( 'shpc-input' ),
 		settingsLink: !! document.querySelector( '.shpc-tools a[href*="options-writing"]' ),
+		note: ( document.querySelector( '.shpc-epaper-note p a' ) || {} ).href,
 	} ) );
+	check( 'Contributor: note links to WordPress.org (cannot install plugins)', r.note === 'https://wordpress.org/plugins/sk-epaper-manager/', r.note );
+	await wp.click( '.shpc-epaper-note .notice-dismiss' );
+	await page.waitForTimeout( 1500 );
 	check( 'Contributor: Tools page works, no Settings link', r.user === 'reporter' && r.tool && ! r.settingsLink, JSON.stringify( r ) );
 	await wp.fill( '#shpc-input', 'ekSle' );
 	r = await wp.evaluate( () => document.getElementById( 'shpc-output' ).value );
@@ -203,6 +218,8 @@ const check = ( label, ok, extra ) => { if ( ! ok ) fails++; console.log( ( ok ?
 	await page.waitForTimeout( 1000 );
 	r = await opt();
 	check( 'delete plugin removes shpc_settings', r === 'GONE', JSON.stringify( r ) );
+	r = JSON.parse( await wp.evaluate( async ( u ) => ( await fetch( u ) ).text(), base + '/?shpc_t=meta' ) );
+	check( 'delete plugin removes the "note closed" user meta (2 users had it)', r === 0, r );
 
 	console.log( '\nPHP notices:', phpErr.length, phpErr.slice( 0, 5 ) );
 	console.log( 'JS errors:', jsErr.length, jsErr.slice( 0, 5 ) );

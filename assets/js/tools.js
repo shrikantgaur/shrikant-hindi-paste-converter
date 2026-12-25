@@ -237,5 +237,17 @@
 		status.appendChild( link );
 	} );
 
+	// The SK ePaper Manager note: WordPress adds the × button; remember the choice.
+	const note = root.querySelector( '.shpc-epaper-note' );
+	if ( note && window.ajaxurl ) {
+		note.addEventListener( 'click', function ( event ) {
+			if ( ! event.target.closest( '.notice-dismiss' ) ) {
+				return;
+			}
+			const body = new window.URLSearchParams( { action: note.dataset.action, _ajax_nonce: note.dataset.nonce } );
+			window.fetch( window.ajaxurl, { method: 'POST', credentials: 'same-origin', body } ).catch( function () {} );
+		} );
+	}
+
 	update();
 }( window.wp, window.shpcConverter, window.shpcPasteHtml, window.shpcSettings ) );

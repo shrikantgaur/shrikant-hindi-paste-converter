@@ -59,6 +59,12 @@ T = {
         'यह टेक्स्ट %s फ़ॉन्ट में है, जो अभी समर्थित नहीं है। इसे Kruti Dev मानकर बदला गया है, सही नहीं आएगा।',
     'Copy this into a document set in the Kruti Dev 010 font.': 'इसे Kruti Dev 010 फ़ॉन्ट वाले डॉक्यूमेंट में कॉपी करें।',
 
+    'Does your newspaper also come out in print? SK ePaper Manager, a free plugin by the same author, shows each edition on your site as a page-by-page ePaper.':
+        'क्या आपका अख़बार छपता भी है? SK ePaper Manager, इसी लेखक का मुफ़्त प्लगइन, हर संस्करण को आपकी साइट पर पेज-दर-पेज ई-पेपर की तरह दिखाता है।',
+    'Find it in Add Plugins': 'प्लगइन जोड़ें में खोजें',
+    'See it on WordPress.org': 'WordPress.org पर देखें',
+    '(opens in a new tab)': '(नए टैब में खुलता है)',
+
     # Editors
     'Preview': 'पूर्वावलोकन',
     'Always convert text that looks like Kruti Dev': 'Kruti Dev जैसा टेक्स्ट हमेशा बदलें',

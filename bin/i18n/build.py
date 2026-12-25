@@ -114,7 +114,7 @@ def extract():
 def header(locale=None):
     now = datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M+0000')
     h = [
-        'Project-Id-Version: Shrikant Hindi Paste Converter 0.1.0',
+        'Project-Id-Version: Shrikant Hindi Paste Converter 1.0.0',
         'Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/shrikant-hindi-paste-converter/',
         'POT-Creation-Date: ' + now,
         'MIME-Version: 1.0',

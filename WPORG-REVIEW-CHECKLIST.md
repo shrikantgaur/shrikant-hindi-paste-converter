@@ -2,7 +2,7 @@
 
 Lessons from the WordPress.org Plugins Team review of this plugin (round 1, 17 Nov 2026), plus the rules we already follow. Check every item before submitting or releasing an update. **Fix every occurrence of a pattern, not only the examples a reviewer quotes.**
 
-Not shipped: this file is listed in `.distignore`.
+Not shipped: this file is left out of the zip by `bin/build-zip.sh`.
 
 ## 1. Name and slug (Guideline 17)
 - [ ] The name starts with a **coined, distinctive brand**, followed by search keywords: `Newsglot – Multilingual News Toolkit`.

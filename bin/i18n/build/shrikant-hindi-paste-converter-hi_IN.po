@@ -1,14 +1,14 @@
 # Shrikant Hindi Paste Converter. Copyright (C) Shri Kant Gaur. GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Shrikant Hindi Paste Converter 0.1.0\n"
+"Project-Id-Version: Shrikant Hindi Paste Converter 1.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/shrikant-hindi-paste-converter/\n"
-"POT-Creation-Date: 2026-12-25 05:25+0000\n"
+"POT-Creation-Date: 2026-12-25 05:39+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "X-Domain: shrikant-hindi-paste-converter\n"
-"PO-Revision-Date: 2026-12-25 05:25+0000\n"
+"PO-Revision-Date: 2026-12-25 05:39+0000\n"
 "Last-Translator: Shri Kant Gaur\n"
 "Language-Team: hi_IN\n"
 "Language: hi_IN\n"
@@ -79,60 +79,76 @@ msgstr "हर वह व्यक्ति जो पोस्ट लिख स
 msgid "Settings"
 msgstr "सेटिंग्स"
 
-#: includes/class-shpc-tools-page.php:49 includes/class-shpc-tools-page.php:50 includes/class-shpc-tools-page.php:91 assets/js/classic.js:788 assets/js/editor-ui.js:284 assets/js/editor-ui.js:383
+#: includes/class-shpc-tools-page.php:84 includes/class-shpc-tools-page.php:85 includes/class-shpc-tools-page.php:126 assets/js/classic.js:788 assets/js/editor-ui.js:284 assets/js/editor-ui.js:383
 msgid "Hindi Converter"
 msgstr "हिंदी कन्वर्टर"
 
-#: includes/class-shpc-tools-page.php:92
+#: includes/class-shpc-tools-page.php:127
 msgid "Convert between Kruti Dev and Unicode Hindi. Everything happens in your browser: the text is not sent anywhere."
 msgstr "Kruti Dev और Unicode हिंदी के बीच बदलें। सब कुछ आपके ब्राउज़र में होता है: टेक्स्ट कहीं नहीं भेजा जाता।"
 
+#: includes/class-shpc-tools-page.php:131
+msgid "Does your newspaper also come out in print? SK ePaper Manager, a free plugin by the same author, shows each edition on your site as a page-by-page ePaper."
+msgstr "क्या आपका अख़बार छपता भी है? SK ePaper Manager, इसी लेखक का मुफ़्त प्लगइन, हर संस्करण को आपकी साइट पर पेज-दर-पेज ई-पेपर की तरह दिखाता है।"
+
+#: includes/class-shpc-tools-page.php:133
+msgid "Find it in Add Plugins"
+msgstr "प्लगइन जोड़ें में खोजें"
+
+#: includes/class-shpc-tools-page.php:135
+msgid "(opens in a new tab)"
+msgstr "(नए टैब में खुलता है)"
+
+#: includes/class-shpc-tools-page.php:135
+msgid "See it on WordPress.org"
+msgstr "WordPress.org पर देखें"
+
 #. translators: %s: link to Settings → Writing.
-#: includes/class-shpc-tools-page.php:98
+#: includes/class-shpc-tools-page.php:145
 msgid "Paste options for the editor: %s"
 msgstr "एडिटर के पेस्ट विकल्प: %s"
 
-#: includes/class-shpc-tools-page.php:99
+#: includes/class-shpc-tools-page.php:146
 msgid "Settings → Writing"
 msgstr "सेटिंग्स → लेखन"
 
-#: includes/class-shpc-tools-page.php:105 assets/js/classic.js:798 assets/js/editor-ui.js:288
+#: includes/class-shpc-tools-page.php:152 assets/js/classic.js:798 assets/js/editor-ui.js:288
 msgid "Direction"
 msgstr "दिशा"
 
-#: includes/class-shpc-tools-page.php:106 assets/js/classic.js:434 assets/js/classic.js:799 assets/js/editor-ui.js:131 assets/js/editor-ui.js:288
+#: includes/class-shpc-tools-page.php:153 assets/js/classic.js:434 assets/js/classic.js:799 assets/js/editor-ui.js:131 assets/js/editor-ui.js:288
 msgid "Kruti Dev → Unicode"
 msgstr "Kruti Dev → Unicode"
 
-#: includes/class-shpc-tools-page.php:107
+#: includes/class-shpc-tools-page.php:154
 msgid "Unicode → Kruti Dev (for the print desk)"
 msgstr "Unicode → Kruti Dev (प्रिंट डेस्क के लिए)"
 
-#: includes/class-shpc-tools-page.php:112 includes/class-shpc-tools-page.php:117 assets/js/classic.js:838 assets/js/classic.js:839 assets/js/editor-ui.js:290 assets/js/editor-ui.js:301
+#: includes/class-shpc-tools-page.php:159 includes/class-shpc-tools-page.php:164 assets/js/classic.js:838 assets/js/classic.js:839 assets/js/editor-ui.js:290 assets/js/editor-ui.js:301
 msgid "Kruti Dev text"
 msgstr "Kruti Dev टेक्स्ट"
 
-#: includes/class-shpc-tools-page.php:112 includes/class-shpc-tools-page.php:117 assets/js/classic.js:838 assets/js/classic.js:839 assets/js/editor-ui.js:290 assets/js/editor-ui.js:301
+#: includes/class-shpc-tools-page.php:159 includes/class-shpc-tools-page.php:164 assets/js/classic.js:838 assets/js/classic.js:839 assets/js/editor-ui.js:290 assets/js/editor-ui.js:301
 msgid "Unicode Hindi"
 msgstr "Unicode हिंदी"
 
-#: includes/class-shpc-tools-page.php:114
+#: includes/class-shpc-tools-page.php:161
 msgid "Paste from Word, WhatsApp or anywhere"
 msgstr "Word, WhatsApp या कहीं से भी पेस्ट करें"
 
-#: includes/class-shpc-tools-page.php:124
+#: includes/class-shpc-tools-page.php:171
 msgid "Clear"
 msgstr "साफ़ करें"
 
-#: includes/class-shpc-tools-page.php:125 assets/js/classic.js:823 assets/js/editor-ui.js:340
+#: includes/class-shpc-tools-page.php:172 assets/js/classic.js:823 assets/js/editor-ui.js:340
 msgid "Copy"
 msgstr "कॉपी करें"
 
-#: includes/class-shpc-tools-page.php:126 assets/js/classic.js:821 assets/js/editor-ui.js:330
+#: includes/class-shpc-tools-page.php:173 assets/js/classic.js:821 assets/js/editor-ui.js:330
 msgid "Report a wrong conversion"
 msgstr "ग़लत बदलाव की रिपोर्ट करें"
 
-#: includes/class-shpc-tools-page.php:129
+#: includes/class-shpc-tools-page.php:176
 msgid "The converter needs JavaScript."
 msgstr "कन्वर्टर के लिए JavaScript ज़रूरी है।"
 
