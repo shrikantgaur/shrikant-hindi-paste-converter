@@ -382,3 +382,150 @@
 .shpc-card__head .components-button {
 	flex: none;
 }
+
+/* Settings → Writing: the "Hindi Paste Converter" section. */
+.shpc-settings {
+	--shpc-accent: var(--wp-admin-theme-color, #2271b1);
+	max-width: 960px;
+	margin: 24px 0 8px;
+	padding: 4px 24px 8px;
+	background: #fff;
+	border: 1px solid #c3c4c7;
+	border-radius: 8px;
+	scroll-margin-top: 48px;
+}
+
+.shpc-settings:target {
+	border-color: var(--shpc-accent);
+	box-shadow: 0 0 0 1px var(--shpc-accent);
+}
+
+.shpc-settings > h2 {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin: 16px 0 4px;
+}
+
+.shpc-settings > h2::before {
+	content: "क";
+	display: inline-flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	width: 28px;
+	height: 28px;
+	border-radius: 7px;
+	background: var(--shpc-accent);
+	color: #fff;
+	font-family: "Noto Sans Devanagari", "Nirmala UI", "Kohinoor Devanagari", "Mangal", sans-serif;
+	font-size: 17px;
+	font-weight: 700;
+	line-height: 1;
+}
+
+.shpc-settings > p {
+	color: #50575e;
+}
+
+.shpc-settings .form-table {
+	margin-top: 0;
+}
+
+.shpc-settings .form-table tr + tr th,
+.shpc-settings .form-table tr + tr td {
+	border-top: 1px solid #f0f0f1;
+}
+
+.shpc-choices {
+	display: grid;
+	gap: 8px;
+	max-width: 600px;
+}
+
+.shpc-choices--inline {
+	grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+}
+
+.shpc-choice,
+.shpc-settings .form-table td fieldset label.shpc-choice {
+	display: flex;
+	margin: 0 !important; /* Core sets a margin with !important on these labels. */
+	align-items: flex-start;
+	gap: 10px;
+	padding: 10px 12px;
+	border: 1px solid #dcdcde;
+	border-radius: 6px;
+	cursor: pointer;
+}
+
+.shpc-choice:hover {
+	border-color: #8c8f94;
+}
+
+.shpc-choice:has(input:checked) {
+	border-color: var(--shpc-accent);
+	background: #f0f6fc;
+	box-shadow: 0 0 0 1px var(--shpc-accent);
+}
+
+.shpc-settings .shpc-choice input[type="radio"] {
+	flex: none;
+	margin: 2px 0 0;
+}
+
+.shpc-choice__body {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+
+.shpc-choice__title {
+	font-weight: 600;
+}
+
+.shpc-choice__badge {
+	display: inline-block;
+	margin-left: 4px;
+	padding: 1px 7px;
+	border-radius: 10px;
+	background: #edfaef;
+	color: #00702a;
+	font-size: 11px;
+	font-weight: 500;
+	vertical-align: 1px;
+}
+
+.shpc-choice__desc {
+	color: #646970;
+	font-size: 13px;
+}
+
+.shpc-choice__sample {
+	margin-top: 2px;
+	font-family: "Noto Sans Devanagari", "Nirmala UI", "Kohinoor Devanagari", "Mangal", sans-serif;
+	font-size: 16px;
+	color: #1d2327;
+}
+
+.shpc-roles {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin: 8px 0;
+}
+
+.shpc-roles li {
+	margin: 0;
+	padding: 3px 10px 3px 8px;
+	border-radius: 12px;
+	background: #f0f0f1;
+	font-size: 12px;
+}
+
+.shpc-roles li::before {
+	content: "✓";
+	margin-right: 4px;
+	color: #00702a;
+	font-weight: 700;
+}

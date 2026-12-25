@@ -177,6 +177,8 @@ UI design (8 screens, Classic Editor included): https://claude.ai/artifact/TJLeA
 
 - **Editor UI redesign** (same look as the Tools page): the block editor popup and the Classic dialog now use the shared segmented control, hint line, two cards (Clear / Copy in the head, count / missing / status in the foot), ⇄ swap, example placeholders, and a footer with Report on the left and "Goes after the selected block." + Insert into post on the right. 920 px wide, grey background so the cards stand out. Ask card, field card and Classic notice got the "क" badge and an accent border, so it is clear which plugin is asking. editor-ui, classic and tools tests pass on 7.2 and 6.3; Plugin Check on the zip: no errors.
 
+- **Settings section redesign**: the section is a card (क badge in the title, highlighted when opened from the Plugins "Settings" link), each choice is a box with a title, one line on what it does and a "Recommended" badge, digits show a sample (अगले 48 घंटे / अगले ४८ घंटे), and "Who can use the converter" lists the site's roles that have `edit_posts` as chips. common.css is loaded on options-writing.php only. Tools test passes on 7.2 and 6.3.
+
 ### Submitting (the user does this)
 
 1. https://wordpress.org/plugins/developers/add/ → upload `dist/shrikant-hindi-paste-converter-1.0.0.zip`.

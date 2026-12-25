@@ -13,7 +13,16 @@ T = {
     # Settings → Writing
     'Hindi Paste Converter': 'हिंदी पेस्ट कन्वर्टर',
     'Pasted from Word or Google Docs': 'Word या Google Docs से पेस्ट',
-    'Convert at once, with Undo (recommended)': 'तुरंत बदलें, Undo के साथ (सुझाया गया)',
+    'Convert at once': 'तुरंत बदलें',
+    'Recommended': 'सुझाया गया',
+    'The Kruti Dev parts become Unicode Hindi as you paste; English stays. A notice offers Undo.':
+        'पेस्ट करते ही Kruti Dev वाले हिस्से Unicode हिंदी बन जाते हैं; अंग्रेज़ी वैसी ही रहती है। सूचना में Undo मिलता है।',
+    'The text is pasted as it is, and a card asks before anything changes.': 'टेक्स्ट जैसा है वैसा पेस्ट होता है, और कुछ बदलने से पहले एक कार्ड पूछता है।',
+    'Paste works as if the plugin were not there. The toolbar buttons still work.': 'पेस्ट ऐसे होता है जैसे प्लगइन हो ही नहीं। टूलबार के बटन फिर भी काम करते हैं।',
+    'Such text has no font name, so the plugin recognises Kruti Dev by its letters and asks before converting.':
+        'ऐसे टेक्स्ट में फ़ॉन्ट का नाम नहीं होता, इसलिए प्लगइन अक्षरों से Kruti Dev पहचानता है और बदलने से पहले पूछता है।',
+    'Convert such text by hand with the toolbar ▾ menu.': 'ऐसा टेक्स्ट टूलबार के ▾ मेन्यू से ख़ुद बदलें।',
+    'Only administrators can change these settings.': 'ये सेटिंग्स सिर्फ़ एडमिनिस्ट्रेटर बदल सकते हैं।',
     'Ask first': 'पहले पूछें',
     'Do nothing': 'कुछ न करें',
     'Text without a font name': 'बिना फ़ॉन्ट नाम वाला टेक्स्ट',

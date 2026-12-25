@@ -3,79 +3,107 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Shrikant Hindi Paste Converter 1.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/shrikant-hindi-paste-converter/\n"
-"POT-Creation-Date: 2026-12-25 07:49+0000\n"
+"POT-Creation-Date: 2026-12-25 07:57+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "X-Domain: shrikant-hindi-paste-converter\n"
-"PO-Revision-Date: 2026-12-25 07:49+0000\n"
+"PO-Revision-Date: 2026-12-25 07:57+0000\n"
 "Last-Translator: Shri Kant Gaur\n"
 "Language-Team: hi_IN\n"
 "Language: hi_IN\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: includes/class-shpc-settings.php:49
+#: includes/class-shpc-settings.php:50
 msgid "Hindi Paste Converter"
 msgstr "हिंदी पेस्ट कन्वर्टर"
 
-#: includes/class-shpc-settings.php:60
+#: includes/class-shpc-settings.php:61
 msgid "Pasted from Word or Google Docs"
 msgstr "Word या Google Docs से पेस्ट"
 
-#: includes/class-shpc-settings.php:62
-msgid "Convert at once, with Undo (recommended)"
-msgstr "तुरंत बदलें, Undo के साथ (सुझाया गया)"
+#: includes/class-shpc-settings.php:64
+msgid "Convert at once"
+msgstr "तुरंत बदलें"
 
-#: includes/class-shpc-settings.php:63
+#: includes/class-shpc-settings.php:65
+msgid "The Kruti Dev parts become Unicode Hindi as you paste; English stays. A notice offers Undo."
+msgstr "पेस्ट करते ही Kruti Dev वाले हिस्से Unicode हिंदी बन जाते हैं; अंग्रेज़ी वैसी ही रहती है। सूचना में Undo मिलता है।"
+
+#: includes/class-shpc-settings.php:66 includes/class-shpc-settings.php:85
+msgid "Recommended"
+msgstr "सुझाया गया"
+
+#: includes/class-shpc-settings.php:69
 msgid "Ask first"
 msgstr "पहले पूछें"
 
-#: includes/class-shpc-settings.php:64 includes/class-shpc-settings.php:72
+#: includes/class-shpc-settings.php:70
+msgid "The text is pasted as it is, and a card asks before anything changes."
+msgstr "टेक्स्ट जैसा है वैसा पेस्ट होता है, और कुछ बदलने से पहले एक कार्ड पूछता है।"
+
+#: includes/class-shpc-settings.php:73 includes/class-shpc-settings.php:88
 msgid "Do nothing"
 msgstr "कुछ न करें"
 
-#: includes/class-shpc-settings.php:68
+#: includes/class-shpc-settings.php:74
+msgid "Paste works as if the plugin were not there. The toolbar buttons still work."
+msgstr "पेस्ट ऐसे होता है जैसे प्लगइन हो ही नहीं। टूलबार के बटन फिर भी काम करते हैं।"
+
+#: includes/class-shpc-settings.php:79
 msgid "Text without a font name"
 msgstr "बिना फ़ॉन्ट नाम वाला टेक्स्ट"
 
-#: includes/class-shpc-settings.php:69
+#: includes/class-shpc-settings.php:80
 msgid "WhatsApp, Notepad"
 msgstr "WhatsApp, Notepad"
 
-#: includes/class-shpc-settings.php:71
+#: includes/class-shpc-settings.php:83
 msgid "Ask when it looks like Kruti Dev"
 msgstr "Kruti Dev जैसा लगे तो पूछें"
 
-#: includes/class-shpc-settings.php:76
+#: includes/class-shpc-settings.php:84
+msgid "Such text has no font name, so the plugin recognises Kruti Dev by its letters and asks before converting."
+msgstr "ऐसे टेक्स्ट में फ़ॉन्ट का नाम नहीं होता, इसलिए प्लगइन अक्षरों से Kruti Dev पहचानता है और बदलने से पहले पूछता है।"
+
+#: includes/class-shpc-settings.php:89
+msgid "Convert such text by hand with the toolbar ▾ menu."
+msgstr "ऐसा टेक्स्ट टूलबार के ▾ मेन्यू से ख़ुद बदलें।"
+
+#: includes/class-shpc-settings.php:94
 msgid "Digits"
 msgstr "अंक"
 
-#: includes/class-shpc-settings.php:78
+#: includes/class-shpc-settings.php:97
 msgid "Keep 0–9"
 msgstr "0–9 ही रखें"
 
-#: includes/class-shpc-settings.php:79
+#: includes/class-shpc-settings.php:98
 msgid "Hindi digits ०–९"
 msgstr "हिंदी अंक ०–९"
 
-#: includes/class-shpc-settings.php:97
+#: includes/class-shpc-settings.php:117
 msgid "Who can use the converter"
 msgstr "कन्वर्टर कौन इस्तेमाल कर सकता है"
 
 #. translators: %s: link to Tools → Hindi Converter.
-#: includes/class-shpc-settings.php:111
+#: includes/class-shpc-settings.php:131
 msgid "What happens when someone pastes Kruti Dev text in the editor. The converter itself is under %s."
 msgstr "एडिटर में कोई Kruti Dev टेक्स्ट पेस्ट करे तो क्या हो। कन्वर्टर ख़ुद %s में है।"
 
-#: includes/class-shpc-settings.php:112
+#: includes/class-shpc-settings.php:132
 msgid "Tools → Hindi Converter"
 msgstr "टूल्स → हिंदी कन्वर्टर"
 
-#: includes/class-shpc-settings.php:147
+#: includes/class-shpc-settings.php:187
 msgid "Everyone who can write posts (Contributor and up)."
 msgstr "हर वह व्यक्ति जो पोस्ट लिख सकता है (Contributor और ऊपर)।"
 
-#: includes/class-shpc-settings.php:160
+#: includes/class-shpc-settings.php:195
+msgid "Only administrators can change these settings."
+msgstr "ये सेटिंग्स सिर्फ़ एडमिनिस्ट्रेटर बदल सकते हैं।"
+
+#: includes/class-shpc-settings.php:220
 msgid "Settings"
 msgstr "सेटिंग्स"
 
