@@ -172,6 +172,9 @@ UI design (8 screens, Classic Editor included): https://claude.ai/artifact/TJLeA
 - **Found while taking screenshots:** a 9-word WhatsApp line without the danda (`dy lqcg ls iwjs 'kgj esa ckny Nk, jgsaxs`) scores 0.44, under the 0.5 ask threshold; with a full sentence and `A` it is 0.93. Covered by the FAQ ("very short text may not"), but worth tuning in 1.0.1 with real WhatsApp messages from a desk.
 - Seen: WordPress core cuts long Hindi slugs at 200 encoded bytes (`दिल्ली-में-अगले-दो-दिन-बार`). Core behaviour, not ours; a possible FAQ item.
 
+- **Tools page redesign** (after the user's first look on the local site): direction as a segmented control with a one-line hint per direction, two cards (head with Clear / Copy, text, foot with paragraph count / missing characters / status), ⇄ swap button between them (turns 90° on narrow screens), placeholder with an example, Copy disabled while empty, "Paste settings" as the page-title button, report link + tip under the cards. Tools test now 31 checks: pass on 7.2 and 6.3.
+- Found while checking the user's screenshot: Kruti Dev types ॉ with the `‚` key (U+201A), which looks like a comma; a real comma is ए. Text where `‚` became `,` (retyped, some apps) gives कए. Can't be told apart. Also fixed: ॉ typed as `kW` (ा + ॅ) is now joined into one ॉ (3 new rules, 65/65).
+
 ### Submitting (the user does this)
 
 1. https://wordpress.org/plugins/developers/add/ → upload `dist/shrikant-hindi-paste-converter-1.0.0.zip`.

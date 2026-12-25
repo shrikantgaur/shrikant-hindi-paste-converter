@@ -33,11 +33,8 @@ T = {
     'Hindi Converter': 'हिंदी कन्वर्टर',
     'Convert between Kruti Dev and Unicode Hindi. Everything happens in your browser: the text is not sent anywhere.':
         'Kruti Dev और Unicode हिंदी के बीच बदलें। सब कुछ आपके ब्राउज़र में होता है: टेक्स्ट कहीं नहीं भेजा जाता।',
-    'Paste options for the editor: %s': 'एडिटर के पेस्ट विकल्प: %s',
-    'Settings → Writing': 'सेटिंग्स → लेखन',
     'Direction': 'दिशा',
     'Kruti Dev → Unicode': 'Kruti Dev → Unicode',
-    'Unicode → Kruti Dev (for the print desk)': 'Unicode → Kruti Dev (प्रिंट डेस्क के लिए)',
     'Kruti Dev text': 'Kruti Dev टेक्स्ट',
     'Unicode Hindi': 'Unicode हिंदी',
     'Paste from Word, WhatsApp or anywhere': 'Word, WhatsApp या कहीं से भी पेस्ट करें',
@@ -64,6 +61,16 @@ T = {
     'Find it in Add Plugins': 'प्लगइन जोड़ें में खोजें',
     'See it on WordPress.org': 'WordPress.org पर देखें',
     '(opens in a new tab)': '(नए टैब में खुलता है)',
+
+    'Paste settings': 'पेस्ट सेटिंग्स',
+    'For the website: text typed in Kruti Dev becomes Unicode Hindi that Google and your readers can read.':
+        'वेबसाइट के लिए: Kruti Dev में टाइप किया टेक्स्ट Unicode हिंदी बनता है, जिसे Google और आपके पाठक पढ़ सकें।',
+    'For the print desk: copy the result into a document set in the Kruti Dev 010 font.':
+        'प्रिंट डेस्क के लिए: नतीजा Kruti Dev 010 फ़ॉन्ट वाले डॉक्यूमेंट में कॉपी करें।',
+    'Swap: convert the result back': 'अदला-बदली: नतीजे को वापस बदलें',
+    'The result appears here as you type.': 'आप टाइप करेंगे तो नतीजा यहाँ दिखेगा।',
+    'A word came out wrong?': 'कोई शब्द ग़लत बदला?',
+    'In the post editor you don’t need this page: paste straight from Word.': 'पोस्ट एडिटर में इस पेज की ज़रूरत नहीं: सीधे Word से पेस्ट करें।',
 
     # Editors
     'Preview': 'पूर्वावलोकन',

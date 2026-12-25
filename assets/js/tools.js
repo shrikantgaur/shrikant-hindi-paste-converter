@@ -28,6 +28,8 @@
 	const missingP = document.getElementById( 'shpc-missing' );
 	const status = document.getElementById( 'shpc-status' );
 	const tabs = root.querySelectorAll( '.shpc-tools__tabs button' );
+	const hint = document.getElementById( 'shpc-hint' );
+	const copyBtn = document.getElementById( 'shpc-copy' );
 	const labels = root.querySelectorAll( '.shpc-tools__label' );
 
 	let dir = 'k2u';
@@ -80,13 +82,13 @@
 		}
 		const paras = input.value.split( /\n/ ).filter( ( l ) => l.trim() ).length;
 		count.textContent = paras
-			? '· ' +
-			sprintf(
+			? sprintf(
 				/* translators: %d: number of paragraphs. */
 				_n( '%d paragraph', '%d paragraphs', paras, DOMAIN ),
 				paras
 			)
 			: '';
+		copyBtn.disabled = ! output.value;
 		missingP.textContent = missingMessage( missing );
 		missingP.hidden = ! missing.length;
 		output.classList.toggle( 'is-hindi', k );
@@ -109,12 +111,14 @@
 		dir = next;
 		tabs.forEach( function ( t ) {
 			const on = t.dataset.dir === dir;
-			t.classList.toggle( 'button-primary', on );
+			t.classList.toggle( 'is-active', on );
 			t.setAttribute( 'aria-pressed', String( on ) );
 		} );
 		labels.forEach( function ( l ) {
 			l.textContent = l.dataset[ dir ];
 		} );
+		hint.textContent = hint.dataset[ dir ];
+		input.placeholder = input.dataset[ dir ];
 		status.textContent = '';
 		update();
 	}
@@ -158,6 +162,7 @@
 	}
 
 	tabs.forEach( ( t ) => t.addEventListener( 'click', () => setDir( t.dataset.dir ) ) );
+	document.getElementById( 'shpc-swap' ).addEventListener( 'click', () => setDir( dir === 'k2u' ? 'u2k' : 'k2u' ) );
 
 	input.addEventListener( 'input', function () {
 		status.textContent = '';

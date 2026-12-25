@@ -100,8 +100,12 @@ const check = ( label, ok, extra ) => { if ( ! ok ) fails++; console.log( ( ok ?
 	r = await wp.evaluate( () => { const m = document.getElementById( 'shpc-missing' ); return { hidden: m.hidden, text: m.textContent }; } );
 	check( 'character with no Kruti Dev form is listed', ! r.hidden && /1 character has no Kruti Dev form/.test( r.text ) && /₹/.test( r.text ), JSON.stringify( r ) );
 
-	await wp.click( 'button[data-dir="k2u"]' );
+	await wp.click( '#shpc-swap' );
+	r = await wp.evaluate( () => ( { pressed: document.querySelector( 'button[data-dir="k2u"]' ).getAttribute( 'aria-pressed' ), hint: document.getElementById( 'shpc-hint' ).textContent, in: document.getElementById( 'shpc-input' ).value } ) );
+	check( '⇄ swaps back to Kruti → Unicode, hint follows', r.pressed === 'true' && /For the website/.test( r.hint ) && r.in.startsWith( 'dher' ), JSON.stringify( r ) );
 	await wp.click( '#shpc-clear' );
+	r = await wp.evaluate( () => document.getElementById( 'shpc-copy' ).disabled );
+	check( 'Copy is disabled while there is no result', r === true, r );
 	r = await wp.evaluate( () => ( { in: document.getElementById( 'shpc-input' ).value, out: document.getElementById( 'shpc-output' ).value, count: document.getElementById( 'shpc-count' ).textContent } ) );
 	check( 'Clear empties both boxes', r.in === '' && r.out === '' && r.count === '', JSON.stringify( r ) );
 

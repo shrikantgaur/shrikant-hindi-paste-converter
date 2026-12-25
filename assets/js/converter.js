@@ -209,12 +209,15 @@
 		let out = '';
 		let last = 0;
 		const src = String( text );
+		// Some typists write ॉ as ा + ॅ (`kW`); it looks the same but search
+		// and spell checkers see another word.
+		const part = ( s ) => convertKrutiPart( s ).replace( /\u093E\u0945/g, '\u0949' );
 		src.replace( PROTECT_RE, function ( match, _group, offset ) {
-			out += convertKrutiPart( src.slice( last, offset ) ) + match;
+			out += part( src.slice( last, offset ) ) + match;
 			last = offset + match.length;
 			return match;
 		} );
-		out += convertKrutiPart( src.slice( last ) );
+		out += part( src.slice( last ) );
 
 		if ( opts.digits === 'devanagari' ) {
 			out = out.replace( /[0-9]/g, function ( d ) {

@@ -123,8 +123,12 @@ final class SHPC_Tools_Page {
 		}
 		?>
 		<div class="wrap shpc-tools">
-			<h1><?php esc_html_e( 'Hindi Converter', 'shrikant-hindi-paste-converter' ); ?></h1>
-			<p><?php esc_html_e( 'Convert between Kruti Dev and Unicode Hindi. Everything happens in your browser: the text is not sent anywhere.', 'shrikant-hindi-paste-converter' ); ?></p>
+			<h1 class="wp-heading-inline"><?php esc_html_e( 'Hindi Converter', 'shrikant-hindi-paste-converter' ); ?></h1>
+			<?php if ( current_user_can( 'manage_options' ) ) : ?>
+				<a class="page-title-action" href="<?php echo esc_url( admin_url( 'options-writing.php#' . SHPC_Settings::SECTION ) ); ?>"><?php esc_html_e( 'Paste settings', 'shrikant-hindi-paste-converter' ); ?></a>
+			<?php endif; ?>
+			<hr class="wp-header-end">
+			<p class="shpc-tools__intro"><?php esc_html_e( 'Convert between Kruti Dev and Unicode Hindi. Everything happens in your browser: the text is not sent anywhere.', 'shrikant-hindi-paste-converter' ); ?></p>
 			<?php if ( self::show_epaper_note() ) : ?>
 				<div class="notice notice-info inline is-dismissible shpc-epaper-note" data-action="<?php echo esc_attr( self::DISMISS ); ?>" data-nonce="<?php echo esc_attr( wp_create_nonce( self::DISMISS ) ); ?>">
 					<p>
@@ -137,42 +141,46 @@ final class SHPC_Tools_Page {
 					</p>
 				</div>
 			<?php endif; ?>
-			<?php if ( current_user_can( 'manage_options' ) ) : ?>
-				<p class="description">
-					<?php
-					printf(
-						/* translators: %s: link to Settings → Writing. */
-						esc_html__( 'Paste options for the editor: %s', 'shrikant-hindi-paste-converter' ),
-						'<a href="' . esc_url( admin_url( 'options-writing.php#' . SHPC_Settings::SECTION ) ) . '">' . esc_html__( 'Settings → Writing', 'shrikant-hindi-paste-converter' ) . '</a>'
-					);
-					?>
-				</p>
-			<?php endif; ?>
 
-			<div class="shpc-tools__tabs" role="group" aria-label="<?php esc_attr_e( 'Direction', 'shrikant-hindi-paste-converter' ); ?>">
-				<button type="button" class="button button-primary" data-dir="k2u" aria-pressed="true"><?php esc_html_e( 'Kruti Dev → Unicode', 'shrikant-hindi-paste-converter' ); ?></button>
-				<button type="button" class="button" data-dir="u2k" aria-pressed="false"><?php esc_html_e( 'Unicode → Kruti Dev (for the print desk)', 'shrikant-hindi-paste-converter' ); ?></button>
+			<div class="shpc-tools__bar">
+				<div class="shpc-tools__tabs" role="group" aria-label="<?php esc_attr_e( 'Direction', 'shrikant-hindi-paste-converter' ); ?>">
+					<button type="button" class="shpc-tools__tab is-active" data-dir="k2u" aria-pressed="true"><?php esc_html_e( 'Kruti Dev → Unicode', 'shrikant-hindi-paste-converter' ); ?></button>
+					<button type="button" class="shpc-tools__tab" data-dir="u2k" aria-pressed="false"><?php esc_html_e( 'Unicode → Kruti Dev', 'shrikant-hindi-paste-converter' ); ?></button>
+				</div>
+				<p class="shpc-tools__hint" id="shpc-hint" data-k2u="<?php esc_attr_e( 'For the website: text typed in Kruti Dev becomes Unicode Hindi that Google and your readers can read.', 'shrikant-hindi-paste-converter' ); ?>" data-u2k="<?php esc_attr_e( 'For the print desk: copy the result into a document set in the Kruti Dev 010 font.', 'shrikant-hindi-paste-converter' ); ?>"><?php esc_html_e( 'For the website: text typed in Kruti Dev becomes Unicode Hindi that Google and your readers can read.', 'shrikant-hindi-paste-converter' ); ?></p>
 			</div>
 
 			<div class="shpc-tools__panes">
-				<div class="shpc-tools__pane">
-					<label for="shpc-input" class="shpc-tools__label" data-k2u="<?php esc_attr_e( 'Kruti Dev text', 'shrikant-hindi-paste-converter' ); ?>" data-u2k="<?php esc_attr_e( 'Unicode Hindi', 'shrikant-hindi-paste-converter' ); ?>"><?php esc_html_e( 'Kruti Dev text', 'shrikant-hindi-paste-converter' ); ?></label>
-					<textarea id="shpc-input" class="large-text" rows="14" spellcheck="false"></textarea>
-					<p class="description"><span><?php esc_html_e( 'Paste from Word, WhatsApp or anywhere', 'shrikant-hindi-paste-converter' ); ?></span> <span id="shpc-count" aria-live="polite"></span></p>
-				</div>
-				<div class="shpc-tools__pane">
-					<label for="shpc-output" class="shpc-tools__label" data-k2u="<?php esc_attr_e( 'Unicode Hindi', 'shrikant-hindi-paste-converter' ); ?>" data-u2k="<?php esc_attr_e( 'Kruti Dev text', 'shrikant-hindi-paste-converter' ); ?>"><?php esc_html_e( 'Unicode Hindi', 'shrikant-hindi-paste-converter' ); ?></label>
-					<textarea id="shpc-output" class="large-text is-hindi" rows="14" readonly></textarea>
-					<p class="description shpc-tools__missing" id="shpc-missing" hidden></p>
-				</div>
+				<section class="shpc-card">
+					<div class="shpc-card__head">
+						<label for="shpc-input" class="shpc-tools__label" data-k2u="<?php esc_attr_e( 'Kruti Dev text', 'shrikant-hindi-paste-converter' ); ?>" data-u2k="<?php esc_attr_e( 'Unicode Hindi', 'shrikant-hindi-paste-converter' ); ?>"><?php esc_html_e( 'Kruti Dev text', 'shrikant-hindi-paste-converter' ); ?></label>
+						<button type="button" class="button-link shpc-card__action" id="shpc-clear"><?php esc_html_e( 'Clear', 'shrikant-hindi-paste-converter' ); ?></button>
+					</div>
+					<textarea id="shpc-input" class="shpc-card__text" rows="9" spellcheck="false" aria-describedby="shpc-count" placeholder="<?php esc_attr_e( 'Paste from Word, WhatsApp or anywhere', 'shrikant-hindi-paste-converter' ); ?>&#10;&#10;fnYyh esa ckfj'k" data-k2u="<?php esc_attr_e( 'Paste from Word, WhatsApp or anywhere', 'shrikant-hindi-paste-converter' ); ?>&#10;&#10;fnYyh esa ckfj'k" data-u2k="<?php esc_attr_e( 'Paste from Word, WhatsApp or anywhere', 'shrikant-hindi-paste-converter' ); ?>&#10;&#10;दिल्ली में बारिश"></textarea>
+					<div class="shpc-card__foot"><span id="shpc-count" aria-live="polite"></span></div>
+				</section>
+
+				<button type="button" class="shpc-tools__swap" id="shpc-swap" title="<?php esc_attr_e( 'Swap: convert the result back', 'shrikant-hindi-paste-converter' ); ?>"><span aria-hidden="true">⇄</span><span class="screen-reader-text"><?php esc_html_e( 'Swap: convert the result back', 'shrikant-hindi-paste-converter' ); ?></span></button>
+
+				<section class="shpc-card shpc-card--result">
+					<div class="shpc-card__head">
+						<label for="shpc-output" class="shpc-tools__label" data-k2u="<?php esc_attr_e( 'Unicode Hindi', 'shrikant-hindi-paste-converter' ); ?>" data-u2k="<?php esc_attr_e( 'Kruti Dev text', 'shrikant-hindi-paste-converter' ); ?>"><?php esc_html_e( 'Unicode Hindi', 'shrikant-hindi-paste-converter' ); ?></label>
+						<button type="button" class="button button-primary shpc-card__action" id="shpc-copy" disabled><?php esc_html_e( 'Copy', 'shrikant-hindi-paste-converter' ); ?></button>
+					</div>
+					<textarea id="shpc-output" class="shpc-card__text is-hindi" rows="9" readonly placeholder="<?php esc_attr_e( 'The result appears here as you type.', 'shrikant-hindi-paste-converter' ); ?>"></textarea>
+					<div class="shpc-card__foot">
+						<span class="shpc-tools__missing" id="shpc-missing" hidden></span>
+						<span id="shpc-status" role="status"></span>
+					</div>
+				</section>
 			</div>
 
-			<p class="shpc-tools__actions">
-				<button type="button" class="button" id="shpc-clear"><?php esc_html_e( 'Clear', 'shrikant-hindi-paste-converter' ); ?></button>
-				<button type="button" class="button button-primary" id="shpc-copy"><?php esc_html_e( 'Copy', 'shrikant-hindi-paste-converter' ); ?></button>
+			<p class="shpc-tools__foot">
+				<?php esc_html_e( 'A word came out wrong?', 'shrikant-hindi-paste-converter' ); ?>
 				<button type="button" class="button-link" id="shpc-report"><?php esc_html_e( 'Report a wrong conversion', 'shrikant-hindi-paste-converter' ); ?></button>
+				<span class="shpc-tools__sep" aria-hidden="true">·</span>
+				<?php esc_html_e( 'In the post editor you don’t need this page: paste straight from Word.', 'shrikant-hindi-paste-converter' ); ?>
 			</p>
-			<p id="shpc-status" role="status"></p>
 			<noscript><p><?php esc_html_e( 'The converter needs JavaScript.', 'shrikant-hindi-paste-converter' ); ?></p></noscript>
 		</div>
 		<?php

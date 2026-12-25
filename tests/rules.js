@@ -72,4 +72,8 @@ module.exports = [
 	[ '#i;s', 'रुपये', '# is रु, not a hashtag' ],
 	// Half letter typed with ्र.
 	[ 'ºz', 'ह्र', 'half ह + ्र gives one halant' ],
+	// ॉ: the ‚ key (looks like a comma), or typed as ा + ॅ.
+	[ "d‚iksZjs'ku", 'कॉर्पोरेशन', 'ॉ key' ],
+	[ "dkWiksZjs'ku", 'कॉर्पोरेशन', 'kW (ा + ॅ) becomes one ॉ' ],
+	[ 'MkWDVj', 'डॉक्टर', 'kW after another letter' ],
 ];
