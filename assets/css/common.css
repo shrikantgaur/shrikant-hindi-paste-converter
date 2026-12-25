@@ -1,0 +1,148 @@
+/* Shrikant Hindi Paste Converter: shared by the block editor and the Classic Editor. */
+
+/* Small "Convert" card next to a plain field (excerpt, tags, media, SEO). */
+.shpc-field {
+	position: fixed;
+	z-index: 1000010; /* Above the media modal and editor popovers. */
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 8px 10px;
+	background: #fff;
+	border: 1px solid #c3c4c7;
+	border-radius: 4px;
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+	color: #1e1e1e;
+	font-size: 13px;
+	white-space: nowrap;
+}
+
+/* Classic Editor: notice inside the editor and under the title. */
+.shpc-notice.notice {
+	margin: 0 0 8px;
+}
+
+#titlediv .shpc-notice.notice {
+	margin: 8px 0 0;
+}
+
+.shpc-notice__message {
+	font-weight: 600;
+}
+
+.shpc-notice__preview {
+	display: block;
+	margin: 0 0 8px;
+	padding: 8px 10px;
+	background: #f6f7f7;
+	border-radius: 3px;
+}
+
+.shpc-notice__label {
+	display: block;
+	margin-bottom: 2px;
+	color: #50575e;
+	font-size: 11px;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+}
+
+.shpc-notice__text,
+.shpc-dialog .is-hindi {
+	font-family: "Noto Sans Devanagari", "Nirmala UI", "Mangal", sans-serif;
+	font-size: 16px;
+	line-height: 1.7;
+}
+
+.shpc-notice__actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+}
+
+.shpc-notice__hint {
+	color: #50575e;
+}
+
+.shpc-notice__always {
+	margin-left: 6px;
+}
+
+/* Classic Editor: the "क ▾" button. */
+.mce-shpc-mce-button .mce-txt {
+	font-family: "Noto Sans Devanagari", "Nirmala UI", "Mangal", sans-serif;
+	font-size: 16px;
+	font-weight: 600;
+}
+
+/* Classic Editor: Hindi Converter popup. */
+.shpc-dialog [hidden] {
+	display: none !important; /* .button sets display and would win over [hidden]. */
+}
+
+.shpc-dialog {
+	width: min(680px, calc(100vw - 32px));
+	padding: 0 24px 24px;
+	border: 0;
+	border-radius: 4px;
+	box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
+	color: #1e1e1e;
+}
+
+.shpc-dialog::backdrop {
+	background: rgba(0, 0, 0, 0.35);
+}
+
+.shpc-dialog__head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	margin: 0 -24px 16px;
+	padding: 16px 24px;
+	border-bottom: 1px solid #dcdcde;
+}
+
+.shpc-dialog__head h2 {
+	margin: 0;
+	font-size: 18px;
+}
+
+.shpc-dialog__close {
+	font-size: 24px;
+	line-height: 1;
+	text-decoration: none;
+}
+
+.shpc-dialog__tabs {
+	display: flex;
+	gap: 8px;
+	margin-bottom: 16px;
+}
+
+.shpc-dialog__label {
+	display: block;
+	margin: 12px 0 4px;
+	font-weight: 600;
+}
+
+.shpc-dialog__missing {
+	color: #996800;
+}
+
+.shpc-dialog__actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	margin-top: 20px;
+}
+
+.shpc-dialog__report {
+	margin-right: auto !important;
+}
+
+.shpc-dialog__where {
+	color: #50575e;
+	font-size: 12px;
+}

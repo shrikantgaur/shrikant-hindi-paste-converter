@@ -1,0 +1,9 @@
+[
+	{ "source": "Word (Windows)", "html": "../word-spans.html", "plain": "fnYyh esa ckfj'k", "expect": [ "दिल्ली में बारिश से मौसम सुहाना", "मौसम विभाग (IMD) के अनुसार अगले 48 घंटों में", "हल्की", "आईटीओ पर जाम", "स्थिति नियंत्रण में है।", "@dtptraffic" ] },
+	{ "source": "Word (Mac, PostScript font name)", "html": "word-mac.html", "plain": "ekSle", "expect": [ "यातायात पर असर", "मौसम विभाग के अनुसार अगले 48 घंटों में हल्की बारिश हो सकती है।", "(IMD)" ] },
+	{ "source": "WPS Office", "html": "wps.html", "plain": ";krk;kr", "expect": [ "यातायात पुलिस ने आईटीओ और धौला कुआं पर वैकल्पिक रास्ते बताए।", "Delhi Traffic Police" ] },
+	{ "source": "LibreOffice Writer", "html": "libreoffice.html", "plain": "iqfyl", "expect": [ "पुलिस ने बताया कि दुर्घटना में तीन लोग घायल हुए।", "AIIMS", "मौसम विभाग", "के अनुसार" ] },
+	{ "source": "Google Docs", "html": "../gdocs.html", "plain": "iqfyl", "expect": [ "पुलिस ने बताया कि दुर्घटना में तीन लोग घायल हुए।" ] },
+	{ "source": "WhatsApp (plain text)", "text": "whatsapp.txt", "ask": true, "expect": [ "मौसम विभाग के अनुसार अगले 48 घंटों में हल्की बारिश हो सकती है।", "यातायात पुलिस ने आईटीओ और धौला कुआं पर वैकल्पिक रास्ते बताए।" ] },
+	{ "source": "PDF from PageMaker/CorelDraw (plain text, broken lines)", "text": "pdf.txt", "ask": true, "expect": [ "मौसम विभाग के अनुसार अगले 48", "घंटों में हल्की बारिश हो सकती है।" ] }
+]

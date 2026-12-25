@@ -43,18 +43,23 @@ final class SHPC_Editor {
 		}
 
 		wp_enqueue_script(
+			SHPC_Plugin::FIELDS_HANDLE,
+			SHPC_URL . 'assets/js/fields.js',
+			array( SHPC_Plugin::PASTE_HANDLE, 'wp-data', 'wp-i18n' ),
+			SHPC_VERSION,
+			array( 'in_footer' => true )
+		);
+		wp_set_script_translations( SHPC_Plugin::FIELDS_HANDLE, 'shrikant-hindi-paste-converter', SHPC_PATH . 'languages' );
+
+		wp_enqueue_script(
 			self::HANDLE,
 			SHPC_URL . 'assets/js/editor.js',
-			array( SHPC_Plugin::CONVERTER_HANDLE, 'wp-a11y', 'wp-blocks', 'wp-components', 'wp-data', 'wp-dom-ready', 'wp-element', 'wp-i18n', 'wp-notices', 'wp-preferences', 'wp-url' ),
+			array( SHPC_Plugin::FIELDS_HANDLE, 'wp-a11y', 'wp-blocks', 'wp-components', 'wp-data', 'wp-dom-ready', 'wp-element', 'wp-i18n', 'wp-notices', 'wp-preferences', 'wp-url' ),
 			SHPC_VERSION,
 			array( 'in_footer' => true )
 		);
 		wp_set_script_translations( self::HANDLE, 'shrikant-hindi-paste-converter', SHPC_PATH . 'languages' );
-		wp_add_inline_script(
-			self::HANDLE,
-			'window.shpcSettings = ' . wp_json_encode( SHPC_Plugin::settings() ) . ';',
-			'before'
-		);
+		wp_add_inline_script( SHPC_Plugin::CONVERTER_HANDLE, SHPC_Plugin::inline_settings(), 'before' );
 
 		wp_enqueue_script(
 			self::UI_HANDLE,
@@ -65,6 +70,7 @@ final class SHPC_Editor {
 		);
 		wp_set_script_translations( self::UI_HANDLE, 'shrikant-hindi-paste-converter', SHPC_PATH . 'languages' );
 
-		wp_enqueue_style( self::HANDLE, SHPC_URL . 'assets/css/editor.css', array( 'wp-components' ), SHPC_VERSION );
+		wp_enqueue_style( SHPC_Plugin::STYLE_HANDLE, SHPC_URL . 'assets/css/common.css', array(), SHPC_VERSION );
+		wp_enqueue_style( self::HANDLE, SHPC_URL . 'assets/css/editor.css', array( 'wp-components', SHPC_Plugin::STYLE_HANDLE ), SHPC_VERSION );
 	}
 }

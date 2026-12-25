@@ -63,16 +63,6 @@
 	margin-left: 6px;
 }
 
-/* Small "Convert" card next to a plain field. */
-.shpc-field__body {
-	display: flex;
-	align-items: center;
-	gap: 8px;
-	padding: 8px 10px;
-	font-size: 13px;
-	white-space: nowrap;
-}
-
 /* Hindi Converter popup. */
 .shpc-modal {
 	width: min(680px, calc(100vw - 32px));
