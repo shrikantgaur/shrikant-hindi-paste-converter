@@ -30,7 +30,7 @@ Chanakya / Walkman-Chanakya, Shusha and other legacy fonts; bulk conversion of o
 | Converter core | `assets/js/converter.js` | Pure functions, no WordPress: `krutiToUnicode()`, `unicodeToKruti()`, `looksLikeKruti()` (score 0–1). Works in the browser (`window.shpcConverter`) and in Node for tests. |
 | Block editor paste | `assets/js/editor.js` | Paste listener in the capture phase on the editor canvas (inside the iframe too). Reads `text/html`; converts only text inside runs whose `font-family` matches Kruti Dev / DevLys; then inserts the result through `wp.blocks.pasteHandler()` so lists, headings and bold survive. Post title field handled separately. |
 | Toolbar button + undo | `assets/js/editor.js` | `wp.richText.registerFormatType` + `RichTextToolbarButton`; snackbar via `core/notices` with an Undo action. |
-| Classic Editor | `assets/js/tinymce.js` | TinyMCE plugin via `mce_external_plugins`, `PastePreProcess`. Also the plain textarea (Text tab). |
+| Classic Editor | `assets/js/tinymce.js` | TinyMCE plugin via `mce_external_plugins` + `mce_buttons`: a "क ▾" menu button (Kruti Dev → Unicode, Unicode → Kruti Dev, Open Hindi Converter…), `PastePreProcess` for Word paste, a notice inside the editor with Undo (TinyMCE undo level, so Ctrl+Z works too). Text tab: a "Kruti → Unicode" quicktag (`QTags.addButton`) and the same ask-first notice for plain text. |
 | Editor popup | `assets/js/editor.js` | `PluginMoreMenuItem` in the ⋮ menu opens a `Modal` with the converter; "Insert into post" uses `pasteHandler()` and inserts after the selected block. |
 | Converter page | `includes/class-shpc-tools-page.php` | `add_management_page()`, capability `edit_posts` (Contributor and up). Both directions, Copy buttons. No settings here: administrators see a link to Settings → Writing. The dismissible SK ePaper Manager link lives only on this page. |
 | Settings | `includes/class-shpc-settings.php`, option `shpc_settings` | One section on the core **Settings → Writing** page (`add_settings_section` on `writing`, capability `manage_options`); no new menu. Pasted from Word/Docs: convert with Undo / ask / off. Plain text: ask / off. Digits: keep 0–9 / ०–९. "Settings" action link on the Plugins screen. No promotion on this page. |
@@ -53,7 +53,7 @@ Chanakya / Walkman-Chanakya, Shusha and other legacy fonts; bulk conversion of o
 | Settings | Settings → Writing, "Hindi Paste Converter" section | Administrators only |
 | SK ePaper Manager link | Tools → Hindi Converter only, dismissible | Everyone on that page |
 
-UI design (6 screens): https://claude.ai/artifact/TJLeA3vzyfuakVrC3ca2Ha
+UI design (8 screens, Classic Editor included): https://claude.ai/artifact/TJLeA3vzyfuakVrC3ca2Ha
 
 ## Accuracy is the product
 
