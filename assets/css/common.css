@@ -12,9 +12,35 @@
 	border: 1px solid #c3c4c7;
 	border-radius: 4px;
 	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+	border-left: 3px solid var(--shpc-accent);
 	color: #1e1e1e;
 	font-size: 13px;
 	white-space: nowrap;
+}
+
+/* The "क" badge: tells the user which plugin is asking. */
+.shpc-ask__question::before,
+.shpc-field::before,
+.shpc-notice__message::before {
+	content: "क";
+	display: inline-flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	width: 24px;
+	height: 24px;
+	border-radius: 6px;
+	background: var(--shpc-accent, #2271b1);
+	color: #fff;
+	font-family: "Noto Sans Devanagari", "Nirmala UI", "Kohinoor Devanagari", "Mangal", sans-serif;
+	font-size: 15px;
+	font-weight: 700;
+	line-height: 1;
+}
+
+.shpc-notice__message::before {
+	margin-right: 8px;
+	vertical-align: middle;
 }
 
 /* Classic Editor: notice inside the editor and under the title. */
@@ -47,8 +73,7 @@
 	text-transform: uppercase;
 }
 
-.shpc-notice__text,
-.shpc-dialog .is-hindi {
+.shpc-notice__text {
 	font-family: "Noto Sans Devanagari", "Nirmala UI", "Mangal", sans-serif;
 	font-size: 16px;
 	line-height: 1.7;
@@ -82,10 +107,11 @@
 }
 
 .shpc-dialog {
-	width: min(680px, calc(100vw - 32px));
+	width: min(920px, calc(100vw - 32px));
 	padding: 0 24px 24px;
 	border: 0;
-	border-radius: 4px;
+	border-radius: 8px;
+	background: #f6f7f7;
 	box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
 	color: #1e1e1e;
 }
@@ -101,6 +127,7 @@
 	margin: 0 -24px 16px;
 	padding: 16px 24px;
 	border-bottom: 1px solid #dcdcde;
+	background: #fff;
 }
 
 .shpc-dialog__head h2 {
@@ -108,48 +135,30 @@
 	font-size: 18px;
 }
 
-.shpc-dialog__close {
+.shpc-dialog .shpc-dialog__close {
+	width: 32px;
+	height: 32px;
+	border-radius: 4px;
+	color: #1e1e1e;
 	font-size: 24px;
 	line-height: 1;
 	text-decoration: none;
 }
 
-.shpc-dialog__tabs {
-	display: flex;
-	gap: 8px;
-	margin-bottom: 16px;
-}
-
-.shpc-dialog__label {
-	display: block;
-	margin: 12px 0 4px;
-	font-weight: 600;
-}
-
-.shpc-dialog__missing {
-	color: #996800;
-}
-
-.shpc-dialog__actions {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: center;
-	gap: 8px;
-	margin-top: 20px;
-}
-
-.shpc-dialog__report {
-	margin-right: auto !important;
-}
-
-.shpc-dialog__where {
-	color: #50575e;
-	font-size: 12px;
+.shpc-dialog .shpc-dialog__close:hover {
+	background: #f0f0f1;
+	color: #1e1e1e;
 }
 
 /* Tools → Hindi Converter. */
-.shpc-tools {
+.shpc-tools,
+.shpc-conv,
+.shpc-ask,
+.shpc-field {
 	--shpc-accent: var(--wp-admin-theme-color, #2271b1);
+}
+
+.shpc-tools {
 	max-width: 1280px;
 }
 
@@ -253,7 +262,7 @@
 	font-size: 14px;
 }
 
-.shpc-tools .shpc-card__text {
+.shpc-card .shpc-card__text {
 	flex: 1;
 	width: 100%;
 	min-height: 220px;
@@ -268,18 +277,18 @@
 	resize: vertical;
 }
 
-.shpc-tools .shpc-card__text:focus {
+.shpc-card .shpc-card__text:focus {
 	box-shadow: none;
 	outline: 0;
 }
 
-.shpc-tools .shpc-card__text.is-hindi {
+.shpc-card .shpc-card__text.is-hindi {
 	font-family: "Noto Sans Devanagari", "Nirmala UI", "Kohinoor Devanagari", "Mangal", sans-serif;
 	font-size: 18px;
 	line-height: 1.7;
 }
 
-.shpc-tools .shpc-card__text::placeholder {
+.shpc-card .shpc-card__text::placeholder {
 	color: #a7aaad;
 }
 
@@ -326,7 +335,7 @@
 		transform: rotate(90deg);
 	}
 
-	.shpc-tools .shpc-card__text {
+	.shpc-card .shpc-card__text {
 		min-height: 160px;
 	}
 }
@@ -342,4 +351,34 @@
 
 .shpc-tools .shpc-epaper-note {
 	margin: 0 0 16px;
+}
+
+/* The converter inside the editors (block editor popup, Classic dialog). */
+.shpc-conv .shpc-card .shpc-card__text {
+	min-height: 170px;
+}
+
+.shpc-conv .shpc-tools__bar {
+	margin-bottom: 12px;
+}
+
+.shpc-conv__foot {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 12px;
+	margin-top: 16px;
+}
+
+.shpc-conv .shpc-conv__report {
+	margin-right: auto !important; /* Buttons reset their margin. */
+}
+
+.shpc-conv__where {
+	color: #646970;
+	font-size: 12px;
+}
+
+.shpc-card__head .components-button {
+	flex: none;
 }

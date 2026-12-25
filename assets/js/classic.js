@@ -793,39 +793,68 @@
 		closeBtn.textContent = '×';
 		head.append( title, closeBtn );
 
-		const tabs = make( 'div', 'shpc-dialog__tabs' );
+		const body = make( 'div', 'shpc-conv' );
+		const bar = make( 'div', 'shpc-tools__bar' );
+		const tabs = make( 'div', 'shpc-tools__tabs' );
 		tabs.setAttribute( 'role', 'group' );
 		tabs.setAttribute( 'aria-label', __( 'Direction', DOMAIN ) );
-		const tabK = make( 'button', 'button', __( 'Kruti Dev → Unicode', DOMAIN ) );
-		const tabU = make( 'button', 'button', __( 'Unicode → Kruti Dev', DOMAIN ) );
+		const tabK = make( 'button', 'shpc-tools__tab', __( 'Kruti Dev → Unicode', DOMAIN ) );
+		const tabU = make( 'button', 'shpc-tools__tab', __( 'Unicode → Kruti Dev', DOMAIN ) );
 		tabK.type = 'button';
 		tabU.type = 'button';
 		tabs.append( tabK, tabU );
+		const hint = make( 'p', 'shpc-tools__hint' );
+		bar.append( tabs, hint );
 
-		const inLabel = make( 'label', 'shpc-dialog__label' );
-		const input = make( 'textarea', 'shpc-dialog__input large-text' );
-		input.id = 'shpc-dialog-input';
-		input.rows = 5;
-		inLabel.htmlFor = input.id;
-		const outLabel = make( 'label', 'shpc-dialog__label' );
-		const output = make( 'textarea', 'shpc-dialog__output large-text' );
-		output.id = 'shpc-dialog-output';
-		output.rows = 5;
+		const card = function ( result ) {
+			const c = make( 'section', 'shpc-card' + ( result ? ' shpc-card--result' : '' ) );
+			const h = make( 'div', 'shpc-card__head' );
+			const label = make( 'label', 'shpc-tools__label' );
+			const text = make( 'textarea', 'shpc-card__text ' + ( result ? 'shpc-dialog__output' : 'shpc-dialog__input' ) );
+			text.id = result ? 'shpc-dialog-output' : 'shpc-dialog-input';
+			text.rows = 6;
+			text.spellcheck = false;
+			label.htmlFor = text.id;
+			h.append( label );
+			const f = make( 'div', 'shpc-card__foot' );
+			c.append( h, text, f );
+			return { c, h, label, text, f };
+		};
+		const inCard = card( false );
+		const outCard = card( true );
+		const inLabel = inCard.label;
+		const outLabel = outCard.label;
+		const input = inCard.text;
+		const output = outCard.text;
 		output.readOnly = true;
-		outLabel.htmlFor = output.id;
-		const missingP = make( 'p', 'shpc-dialog__missing' );
-		const status = make( 'p', 'shpc-dialog__status' );
+		output.placeholder = __( 'The result appears here as you type.', DOMAIN );
+		const clearBtn = make( 'button', 'button-link shpc-card__action', __( 'Clear', DOMAIN ) );
+		const copyBtn = make( 'button', 'button shpc-card__action', __( 'Copy', DOMAIN ) );
+		inCard.h.append( clearBtn );
+		outCard.h.append( copyBtn );
+		const count = make( 'span', '' );
+		inCard.f.append( count );
+		const missingP = make( 'span', 'shpc-tools__missing shpc-dialog__missing' );
+		const status = make( 'span', 'shpc-dialog__status' );
 		status.setAttribute( 'role', 'status' );
+		outCard.f.append( missingP, status );
+		const swap = make( 'button', 'shpc-tools__swap' );
+		swap.type = 'button';
+		swap.title = __( 'Swap: convert the result back', DOMAIN );
+		swap.setAttribute( 'aria-label', swap.title );
+		swap.textContent = '⇄';
+		const panes = make( 'div', 'shpc-tools__panes' );
+		panes.append( inCard.c, swap, outCard.c );
 
-		const actions = make( 'div', 'shpc-dialog__actions' );
-		const report = make( 'button', 'button-link shpc-dialog__report', __( 'Report a wrong conversion', DOMAIN ) );
-		const where = make( 'span', 'shpc-dialog__where', __( 'Inserted where the cursor is.', DOMAIN ) );
-		const copyBtn = make( 'button', 'button', __( 'Copy', DOMAIN ) );
+		const actions = make( 'div', 'shpc-conv__foot' );
+		const report = make( 'button', 'button-link shpc-conv__report', __( 'Report a wrong conversion', DOMAIN ) );
+		const where = make( 'span', 'shpc-conv__where', __( 'Goes where the cursor is.', DOMAIN ) );
 		const insert = make( 'button', 'button button-primary', __( 'Insert into post', DOMAIN ) );
-		[ report, copyBtn, insert ].forEach( ( b ) => ( b.type = 'button' ) );
-		actions.append( report, where, copyBtn, insert );
+		[ clearBtn, copyBtn, report, insert ].forEach( ( b ) => ( b.type = 'button' ) );
+		actions.append( report, where, insert );
 
-		d.append( head, tabs, inLabel, input, outLabel, output, missingP, status, actions );
+		body.append( bar, panes, actions );
+		d.append( head, body );
 		document.body.appendChild( d );
 
 		let dir = 'k2u';
@@ -836,11 +865,18 @@
 			output.classList.toggle( 'is-hindi', k );
 			input.classList.toggle( 'is-hindi', ! k );
 			inLabel.textContent = k ? __( 'Kruti Dev text', DOMAIN ) : __( 'Unicode Hindi', DOMAIN );
+			hint.textContent = k
+				? __( 'For the website: text typed in Kruti Dev becomes Unicode Hindi that Google and your readers can read.', DOMAIN )
+				: __( 'For the print desk: copy the result into a document set in the Kruti Dev 010 font.', DOMAIN );
+			input.placeholder = __( 'Paste from Word, WhatsApp or anywhere', DOMAIN ) + '\n\n' + ( k ? "fnYyh esa ckfj'k" : 'दिल्ली में बारिश' );
+			const paras = input.value.split( /\n/ ).filter( ( l ) => l.trim() ).length;
+			/* translators: %d: number of paragraphs. */
+			count.textContent = paras ? sprintf( _n( '%d paragraph', '%d paragraphs', paras, DOMAIN ), paras ) : '';
 			outLabel.textContent = k ? __( 'Unicode Hindi', DOMAIN ) : __( 'Kruti Dev text', DOMAIN );
 			missingP.textContent = missingMessage( missing );
 			missingP.hidden = ! missing.length;
-			tabK.classList.toggle( 'button-primary', k );
-			tabU.classList.toggle( 'button-primary', ! k );
+			tabK.classList.toggle( 'is-active', k );
+			tabU.classList.toggle( 'is-active', ! k );
 			tabK.setAttribute( 'aria-pressed', String( k ) );
 			tabU.setAttribute( 'aria-pressed', String( ! k ) );
 			insert.hidden = ! k;
@@ -869,6 +905,13 @@
 		};
 		tabK.addEventListener( 'click', () => setDir( 'k2u' ) );
 		tabU.addEventListener( 'click', () => setDir( 'u2k' ) );
+		swap.addEventListener( 'click', () => setDir( dir === 'k2u' ? 'u2k' : 'k2u' ) );
+		clearBtn.addEventListener( 'click', function () {
+			input.value = '';
+			status.textContent = '';
+			update();
+			input.focus();
+		} );
 		input.addEventListener( 'input', function () {
 			status.textContent = '';
 			update();

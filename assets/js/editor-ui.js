@@ -20,7 +20,7 @@
 	const { __, _n, sprintf } = wp.i18n;
 	const { select, dispatch } = wp.data;
 	const { createElement: el, Fragment, useState } = wp.element;
-	const { Button, Modal, TextareaControl, ExternalLink } = wp.components;
+	const { Button, Modal, ExternalLink } = wp.components;
 	const opts = settings || {};
 	const DIGITS = { digits: opts.digits === 'devanagari' ? 'devanagari' : 'keep' };
 	const DOMAIN = 'shrikant-hindi-paste-converter';
@@ -242,21 +242,23 @@
 		const k2u = dir === 'k2u';
 		const hasSelection = !! select( 'core/block-editor' ).getSelectedBlockClientId();
 
+		const switchTo = function ( value ) {
+			if ( dir === value ) {
+				return;
+			}
+			// Carry the result over, so a text can be checked both ways.
+			setDir( value );
+			setInput( output );
+			setStatus( '' );
+		};
 		const tab = ( value, label ) =>
 			el(
-				Button,
+				'button',
 				{
-					variant: dir === value ? 'primary' : 'secondary',
-					isPressed: dir === value,
-					onClick() {
-						if ( dir === value ) {
-							return;
-						}
-						// Carry the result over, so a text can be checked both ways.
-						setDir( value );
-						setInput( output );
-						setStatus( '' );
-					},
+					type: 'button',
+					className: 'shpc-tools__tab' + ( dir === value ? ' is-active' : '' ),
+					'aria-pressed': dir === value,
+					onClick: () => switchTo( value ),
 				},
 				label
 			);
@@ -278,6 +280,10 @@
 			copy( text ).then( () => setStatus( 'report' ) );
 		};
 
+		const paras = input.split( /\n/ ).filter( ( l ) => l.trim() ).length;
+		const inLabel = k2u ? __( 'Kruti Dev text', DOMAIN ) : __( 'Unicode Hindi', DOMAIN );
+		const outLabel = k2u ? __( 'Unicode Hindi', DOMAIN ) : __( 'Kruti Dev text', DOMAIN );
+
 		return el(
 			Modal,
 			{
@@ -285,73 +291,148 @@
 				onRequestClose: props.onClose,
 				className: 'shpc-modal',
 			},
-			el( 'div', { className: 'shpc-modal__tabs', role: 'group', 'aria-label': __( 'Direction', DOMAIN ) }, tab( 'k2u', __( 'Kruti Dev → Unicode', DOMAIN ) ), tab( 'u2k', __( 'Unicode → Kruti Dev', DOMAIN ) ) ),
-			el( TextareaControl, {
-				label: k2u ? __( 'Kruti Dev text', DOMAIN ) : __( 'Unicode Hindi', DOMAIN ),
-				value: input,
-				onChange( v ) {
-					setInput( v );
-					setStatus( '' );
-				},
-				rows: 5,
-				className: 'shpc-modal__input',
-				__nextHasNoMarginBottom: true,
-			} ),
-			el( TextareaControl, {
-				label: k2u ? __( 'Unicode Hindi', DOMAIN ) : __( 'Kruti Dev text', DOMAIN ),
-				value: output,
-				readOnly: true,
-				rows: 5,
-				className: 'shpc-modal__output' + ( k2u ? ' is-hindi' : '' ),
-				help: k2u ? '' : __( 'Copy this into a document set in the Kruti Dev 010 font.', DOMAIN ),
-				__nextHasNoMarginBottom: true,
-				onChange() {},
-			} ),
-			missing.length > 0 && el( 'p', { className: 'shpc-modal__missing' }, missingMessage( missing ) ),
-			status === 'copied' && el( 'p', { className: 'shpc-modal__status', role: 'status' }, __( 'Copied.', DOMAIN ) ),
-			status === 'report' &&
-				el(
-					'p',
-					{ className: 'shpc-modal__status', role: 'status' },
-					__( 'Copied the text, the result and the plugin version. Paste it into a new topic on the support forum and write the right text: ', DOMAIN ),
-					el( ExternalLink, { href: FORUM }, __( 'Support forum', DOMAIN ) )
-				),
 			el(
 				'div',
-				{ className: 'shpc-modal__actions' },
+				{ className: 'shpc-conv' },
 				el(
-					Button,
-					{
-						variant: 'tertiary',
-						disabled: ! input.trim(),
-						onClick: report,
-						className: 'shpc-modal__report',
-					},
-					__( 'Report a wrong conversion', DOMAIN )
+					'div',
+					{ className: 'shpc-tools__bar' },
+					el( 'div', { className: 'shpc-tools__tabs', role: 'group', 'aria-label': __( 'Direction', DOMAIN ) }, tab( 'k2u', __( 'Kruti Dev → Unicode', DOMAIN ) ), tab( 'u2k', __( 'Unicode → Kruti Dev', DOMAIN ) ) ),
+					el(
+						'p',
+						{ className: 'shpc-tools__hint' },
+						k2u
+							? __( 'For the website: text typed in Kruti Dev becomes Unicode Hindi that Google and your readers can read.', DOMAIN )
+							: __( 'For the print desk: copy the result into a document set in the Kruti Dev 010 font.', DOMAIN )
+					)
 				),
-				k2u && el( 'span', { className: 'shpc-modal__where' }, hasSelection ? __( 'Inserted after the selected block.', DOMAIN ) : __( 'Inserted at the end of the post.', DOMAIN ) ),
 				el(
-					Button,
-					{
-						variant: 'secondary',
-						disabled: ! output.trim(),
-						onClick: () => copy( output ).then( () => setStatus( 'copied' ) ),
-					},
-					__( 'Copy', DOMAIN )
+					'div',
+					{ className: 'shpc-tools__panes' },
+					el(
+						'section',
+						{ className: 'shpc-card' },
+						el(
+							'div',
+							{ className: 'shpc-card__head' },
+							el( 'label', { className: 'shpc-tools__label', htmlFor: 'shpc-modal-input' }, inLabel ),
+							el(
+								Button,
+								{
+									variant: 'link',
+									disabled: ! input,
+									onClick() {
+										setInput( '' );
+										setStatus( '' );
+									},
+								},
+								__( 'Clear', DOMAIN )
+							)
+						),
+						el( 'textarea', {
+							id: 'shpc-modal-input',
+							className: 'shpc-card__text' + ( k2u ? '' : ' is-hindi' ),
+							rows: 6,
+							spellCheck: false,
+							value: input,
+							placeholder: __( 'Paste from Word, WhatsApp or anywhere', DOMAIN ) + '\n\n' + ( k2u ? "fnYyh esa ckfj'k" : 'दिल्ली में बारिश' ),
+							onChange( e ) {
+								setInput( e.target.value );
+								setStatus( '' );
+							},
+						} ),
+						el(
+							'div',
+							{ className: 'shpc-card__foot' },
+							paras
+								? sprintf(
+									/* translators: %d: number of paragraphs. */
+									_n( '%d paragraph', '%d paragraphs', paras, DOMAIN ),
+									paras
+								)
+								: ''
+						)
+					),
+					el(
+						'button',
+						{
+							type: 'button',
+							className: 'shpc-tools__swap',
+							title: __( 'Swap: convert the result back', DOMAIN ),
+							'aria-label': __( 'Swap: convert the result back', DOMAIN ),
+							onClick: () => switchTo( k2u ? 'u2k' : 'k2u' ),
+						},
+						'⇄'
+					),
+					el(
+						'section',
+						{ className: 'shpc-card shpc-card--result' },
+						el(
+							'div',
+							{ className: 'shpc-card__head' },
+							el( 'label', { className: 'shpc-tools__label', htmlFor: 'shpc-modal-output' }, outLabel ),
+							el(
+								Button,
+								{
+									variant: 'secondary',
+									size: 'compact',
+									disabled: ! output.trim(),
+									onClick: () => copy( output ).then( () => setStatus( 'copied' ) ),
+								},
+								__( 'Copy', DOMAIN )
+							)
+						),
+						el( 'textarea', {
+							id: 'shpc-modal-output',
+							className: 'shpc-card__text' + ( k2u ? ' is-hindi' : '' ),
+							rows: 6,
+							readOnly: true,
+							value: output,
+							placeholder: __( 'The result appears here as you type.', DOMAIN ),
+						} ),
+						el(
+							'div',
+							{ className: 'shpc-card__foot' },
+							missing.length > 0 && el( 'span', { className: 'shpc-tools__missing shpc-modal__missing' }, missingMessage( missing ) ),
+							status === 'copied' && el( 'span', { className: 'shpc-modal__status', role: 'status' }, __( 'Copied.', DOMAIN ) ),
+							status === 'report' &&
+								el(
+									'span',
+									{ className: 'shpc-modal__status', role: 'status' },
+									__( 'Copied the text, the result and the plugin version. Paste it into a new topic on the support forum and write the right text: ', DOMAIN ),
+									el( ExternalLink, { href: FORUM }, __( 'Support forum', DOMAIN ) )
+								)
+						)
+					)
 				),
-				k2u &&
+				el(
+					'div',
+					{ className: 'shpc-conv__foot' },
 					el(
 						Button,
 						{
-							variant: 'primary',
-							disabled: ! output.trim(),
-							onClick() {
-								insertAfterSelection( paragraphs( output ) );
-								props.onClose();
-							},
+							variant: 'link',
+							disabled: ! input.trim(),
+							onClick: report,
+							className: 'shpc-conv__report',
 						},
-						__( 'Insert into post', DOMAIN )
-					)
+						__( 'Report a wrong conversion', DOMAIN )
+					),
+					k2u && el( 'span', { className: 'shpc-conv__where' }, hasSelection ? __( 'Goes after the selected block.', DOMAIN ) : __( 'Goes at the end of the post.', DOMAIN ) ),
+					k2u &&
+						el(
+							Button,
+							{
+								variant: 'primary',
+								disabled: ! output.trim(),
+								onClick() {
+									insertAfterSelection( paragraphs( output ) );
+									props.onClose();
+								},
+							},
+							__( 'Insert into post', DOMAIN )
+						)
+				)
 			)
 		);
 	}

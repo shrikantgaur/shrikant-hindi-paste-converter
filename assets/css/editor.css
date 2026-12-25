@@ -15,7 +15,8 @@
 /* "Looks like Kruti Dev. Convert it?" card under a block. */
 .shpc-ask .components-popover__content {
 	width: min(560px, calc(100vw - 32px));
-	border-radius: 4px;
+	border-radius: 8px;
+	border-top: 3px solid var(--shpc-accent);
 }
 
 .shpc-ask__body {
@@ -26,6 +27,9 @@
 }
 
 .shpc-ask__question {
+	display: flex;
+	align-items: center;
+	gap: 10px;
 	margin: 0;
 	font-size: 14px;
 	font-weight: 600;
@@ -34,7 +38,8 @@
 .shpc-ask__preview {
 	padding: 10px 12px;
 	background: #f6f7f7;
-	border-radius: 3px;
+	border-left: 3px solid #c3c4c7;
+	border-radius: 4px;
 }
 
 .shpc-ask__label {
@@ -45,10 +50,9 @@
 	text-transform: uppercase;
 }
 
-.shpc-ask__text,
-.shpc-modal__output.is-hindi textarea {
-	font-family: "Noto Sans Devanagari", "Nirmala UI", "Mangal", sans-serif;
-	font-size: 16px;
+.shpc-ask__text {
+	font-family: "Noto Sans Devanagari", "Nirmala UI", "Kohinoor Devanagari", "Mangal", sans-serif;
+	font-size: 17px;
 	line-height: 1.7;
 }
 
@@ -65,41 +69,9 @@
 
 /* Hindi Converter popup. */
 .shpc-modal {
-	width: min(680px, calc(100vw - 32px));
+	width: min(920px, calc(100vw - 32px));
 }
 
-.shpc-modal__tabs {
-	display: flex;
-	gap: 8px;
-	margin-bottom: 16px;
-}
-
-.shpc-modal .components-base-control + .components-base-control {
-	margin-top: 16px;
-}
-
-.shpc-modal__missing {
-	margin: 12px 0 0;
-	color: #996800;
-}
-
-.shpc-modal__status {
-	margin: 12px 0 0;
-}
-
-.shpc-modal__actions {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: center;
-	gap: 8px;
-	margin-top: 20px;
-}
-
-.shpc-modal__report {
-	margin-right: auto;
-}
-
-.shpc-modal__where {
-	color: #50575e;
-	font-size: 12px;
+.shpc-modal .components-modal__content {
+	background: #f6f7f7;
 }

@@ -54,7 +54,6 @@ T = {
     'This looks like Kruti Dev text.': 'यह Kruti Dev टेक्स्ट लगता है।',
     'This text is in the %s font, which is not supported yet. It is converted as if it were Kruti Dev and will not be right.':
         'यह टेक्स्ट %s फ़ॉन्ट में है, जो अभी समर्थित नहीं है। इसे Kruti Dev मानकर बदला गया है, सही नहीं आएगा।',
-    'Copy this into a document set in the Kruti Dev 010 font.': 'इसे Kruti Dev 010 फ़ॉन्ट वाले डॉक्यूमेंट में कॉपी करें।',
 
     'Does your newspaper also come out in print? SK ePaper Manager, a free plugin by the same author, shows each edition on your site as a page-by-page ePaper.':
         'क्या आपका अख़बार छपता भी है? SK ePaper Manager, इसी लेखक का मुफ़्त प्लगइन, हर संस्करण को आपकी साइट पर पेज-दर-पेज ई-पेपर की तरह दिखाता है।',
@@ -96,13 +95,13 @@ T = {
     'This post’s URL was made from the Kruti Dev title. It was not changed, so old links keep working. You can edit it under URL in the post settings.':
         'इस पोस्ट का URL Kruti Dev शीर्षक से बना था। इसे बदला नहीं गया, ताकि पुराने लिंक चलते रहें। पोस्ट सेटिंग्स में URL के नीचे आप इसे बदल सकते हैं।',
     'Close': 'बंद करें',
-    'Inserted where the cursor is.': 'कर्सर की जगह डाला गया।',
+    'Goes where the cursor is.': 'कर्सर की जगह डलेगा।',
     'Insert into post': 'पोस्ट में डालें',
     'Copied.': 'कॉपी हो गया।',
     'Kruti → Unicode': 'Kruti → Unicode',
     'Convert Kruti Dev text to Unicode Hindi: the selection, or every paragraph that looks like Kruti Dev':
         'Kruti Dev टेक्स्ट को Unicode हिंदी में बदलें: चुना हुआ हिस्सा, या हर वह पैराग्राफ़ जो Kruti Dev जैसा लगे',
-    'Inserted after the selected block.': 'चुने हुए ब्लॉक के बाद डाला गया।',
-    'Inserted at the end of the post.': 'पोस्ट के अंत में डाला गया।',
+    'Goes after the selected block.': 'चुने हुए ब्लॉक के बाद डलेगा।',
+    'Goes at the end of the post.': 'पोस्ट के अंत में डलेगा।',
     'Hindi Converter (Kruti Dev ↔ Unicode)': 'हिंदी कन्वर्टर (Kruti Dev ↔ Unicode)',
 }

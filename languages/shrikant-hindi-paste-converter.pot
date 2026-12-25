@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Shrikant Hindi Paste Converter 1.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/shrikant-hindi-paste-converter/\n"
-"POT-Creation-Date: 2026-12-25 07:14+0000\n"
+"POT-Creation-Date: 2026-12-25 07:49+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -74,7 +74,7 @@ msgstr ""
 msgid "Settings"
 msgstr ""
 
-#: includes/class-shpc-tools-page.php:84 includes/class-shpc-tools-page.php:85 includes/class-shpc-tools-page.php:126 assets/js/classic.js:788 assets/js/editor-ui.js:284 assets/js/editor-ui.js:383
+#: includes/class-shpc-tools-page.php:84 includes/class-shpc-tools-page.php:85 includes/class-shpc-tools-page.php:126 assets/js/classic.js:788 assets/js/editor-ui.js:290 assets/js/editor-ui.js:464
 msgid "Hindi Converter"
 msgstr ""
 
@@ -102,51 +102,51 @@ msgstr ""
 msgid "See it on WordPress.org"
 msgstr ""
 
-#: includes/class-shpc-tools-page.php:146 assets/js/classic.js:798 assets/js/editor-ui.js:288
+#: includes/class-shpc-tools-page.php:146 assets/js/classic.js:800 assets/js/editor-ui.js:300
 msgid "Direction"
 msgstr ""
 
-#: includes/class-shpc-tools-page.php:147 assets/js/classic.js:434 assets/js/classic.js:799 assets/js/editor-ui.js:131 assets/js/editor-ui.js:288
+#: includes/class-shpc-tools-page.php:147 assets/js/classic.js:434 assets/js/classic.js:801 assets/js/editor-ui.js:131 assets/js/editor-ui.js:300
 msgid "Kruti Dev → Unicode"
 msgstr ""
 
-#: includes/class-shpc-tools-page.php:148 assets/js/classic.js:435 assets/js/classic.js:800 assets/js/editor-ui.js:135 assets/js/editor-ui.js:288
+#: includes/class-shpc-tools-page.php:148 assets/js/classic.js:435 assets/js/classic.js:802 assets/js/editor-ui.js:135 assets/js/editor-ui.js:300
 msgid "Unicode → Kruti Dev"
 msgstr ""
 
-#: includes/class-shpc-tools-page.php:150
+#: includes/class-shpc-tools-page.php:150 assets/js/classic.js:870 assets/js/editor-ui.js:306
 msgid "For the print desk: copy the result into a document set in the Kruti Dev 010 font."
 msgstr ""
 
-#: includes/class-shpc-tools-page.php:150
+#: includes/class-shpc-tools-page.php:150 assets/js/classic.js:869 assets/js/editor-ui.js:305
 msgid "For the website: text typed in Kruti Dev becomes Unicode Hindi that Google and your readers can read."
 msgstr ""
 
-#: includes/class-shpc-tools-page.php:156 includes/class-shpc-tools-page.php:167 assets/js/classic.js:838 assets/js/classic.js:839 assets/js/editor-ui.js:290 assets/js/editor-ui.js:301
+#: includes/class-shpc-tools-page.php:156 includes/class-shpc-tools-page.php:167 assets/js/classic.js:867 assets/js/classic.js:875 assets/js/editor-ui.js:284 assets/js/editor-ui.js:285
 msgid "Kruti Dev text"
 msgstr ""
 
-#: includes/class-shpc-tools-page.php:156 includes/class-shpc-tools-page.php:167 assets/js/classic.js:838 assets/js/classic.js:839 assets/js/editor-ui.js:290 assets/js/editor-ui.js:301
+#: includes/class-shpc-tools-page.php:156 includes/class-shpc-tools-page.php:167 assets/js/classic.js:867 assets/js/classic.js:875 assets/js/editor-ui.js:284 assets/js/editor-ui.js:285
 msgid "Unicode Hindi"
 msgstr ""
 
-#: includes/class-shpc-tools-page.php:157
+#: includes/class-shpc-tools-page.php:157 assets/js/classic.js:831 assets/js/editor-ui.js:329
 msgid "Clear"
 msgstr ""
 
-#: includes/class-shpc-tools-page.php:159
+#: includes/class-shpc-tools-page.php:159 assets/js/classic.js:871 assets/js/editor-ui.js:338
 msgid "Paste from Word, WhatsApp or anywhere"
 msgstr ""
 
-#: includes/class-shpc-tools-page.php:163
+#: includes/class-shpc-tools-page.php:163 assets/js/classic.js:843 assets/js/editor-ui.js:361 assets/js/editor-ui.js:362
 msgid "Swap: convert the result back"
 msgstr ""
 
-#: includes/class-shpc-tools-page.php:168 assets/js/classic.js:823 assets/js/editor-ui.js:340
+#: includes/class-shpc-tools-page.php:168 assets/js/classic.js:832 assets/js/editor-ui.js:382
 msgid "Copy"
 msgstr ""
 
-#: includes/class-shpc-tools-page.php:170
+#: includes/class-shpc-tools-page.php:170 assets/js/classic.js:830 assets/js/editor-ui.js:391
 msgid "The result appears here as you type."
 msgstr ""
 
@@ -154,7 +154,7 @@ msgstr ""
 msgid "A word came out wrong?"
 msgstr ""
 
-#: includes/class-shpc-tools-page.php:180 assets/js/classic.js:821 assets/js/editor-ui.js:330
+#: includes/class-shpc-tools-page.php:180 assets/js/classic.js:850 assets/js/editor-ui.js:419
 msgid "Report a wrong conversion"
 msgstr ""
 
@@ -241,47 +241,50 @@ msgstr ""
 msgid "Close"
 msgstr ""
 
-#: assets/js/classic.js:822
-msgid "Inserted where the cursor is."
+#: assets/js/classic.js:851
+msgid "Goes where the cursor is."
 msgstr ""
 
-#: assets/js/classic.js:824 assets/js/editor-ui.js:353
+#: assets/js/classic.js:852 assets/js/editor-ui.js:433
 msgid "Insert into post"
 msgstr ""
 
-#: assets/js/classic.js:879 assets/js/editor-ui.js:311 assets/js/tools.js:212
+#. translators: %d: number of paragraphs.
+#: assets/js/classic.js:874 assets/js/editor-ui.js:350 assets/js/tools.js:87
+msgid "%d paragraph"
+msgid_plural "%d paragraphs"
+msgstr[0] ""
+msgstr[1] ""
+
+#: assets/js/classic.js:922 assets/js/editor-ui.js:397 assets/js/tools.js:212
 msgid "Copied."
 msgstr ""
 
-#: assets/js/classic.js:903 assets/js/editor-ui.js:316 assets/js/tools.js:236
+#: assets/js/classic.js:946 assets/js/editor-ui.js:402 assets/js/tools.js:236
 msgid "Copied the text, the result and the plugin version. Paste it into a new topic on the support forum and write the right text: "
 msgstr ""
 
-#: assets/js/classic.js:904 assets/js/editor-ui.js:317 assets/js/tools.js:241
+#: assets/js/classic.js:947 assets/js/editor-ui.js:403 assets/js/tools.js:241
 msgid "Support forum"
 msgstr ""
 
-#: assets/js/classic.js:956
+#: assets/js/classic.js:999
 msgid "Kruti → Unicode"
 msgstr ""
 
-#: assets/js/classic.js:962
+#: assets/js/classic.js:1005
 msgid "Convert Kruti Dev text to Unicode Hindi: the selection, or every paragraph that looks like Kruti Dev"
 msgstr ""
 
-#: assets/js/editor-ui.js:306
-msgid "Copy this into a document set in the Kruti Dev 010 font."
+#: assets/js/editor-ui.js:421
+msgid "Goes after the selected block."
 msgstr ""
 
-#: assets/js/editor-ui.js:332
-msgid "Inserted after the selected block."
+#: assets/js/editor-ui.js:421
+msgid "Goes at the end of the post."
 msgstr ""
 
-#: assets/js/editor-ui.js:332
-msgid "Inserted at the end of the post."
-msgstr ""
-
-#: assets/js/editor-ui.js:372
+#: assets/js/editor-ui.js:453
 msgid "Hindi Converter (Kruti Dev ↔ Unicode)"
 msgstr ""
 
@@ -300,13 +303,6 @@ msgstr ""
 #: assets/js/fields.js:307
 msgid "This looks like Kruti Dev text."
 msgstr ""
-
-#. translators: %d: number of paragraphs.
-#: assets/js/tools.js:87
-msgid "%d paragraph"
-msgid_plural "%d paragraphs"
-msgstr[0] ""
-msgstr[1] ""
 
 #. translators: %s: font name, e.g. Chanakya.
 #: assets/js/tools.js:186
