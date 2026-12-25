@@ -19,12 +19,41 @@ final class SHPC_Plugin {
 	const CONVERTER_HANDLE = 'shpc-converter';
 
 	/**
+	 * Option that holds the settings.
+	 */
+	const OPTION = 'shpc_settings';
+
+	/**
 	 * Hook into WordPress.
 	 *
 	 * @return void
 	 */
 	public static function init() {
 		add_action( 'init', array( __CLASS__, 'register_scripts' ) );
+
+		require_once SHPC_PATH . 'includes/class-shpc-editor.php';
+		SHPC_Editor::init();
+	}
+
+	/**
+	 * Settings with defaults filled in and unknown values replaced.
+	 *
+	 * @return array{paste: string, plain: string, digits: string}
+	 */
+	public static function settings() {
+		$saved    = get_option( self::OPTION, array() );
+		$saved    = is_array( $saved ) ? $saved : array();
+		$allowed  = array(
+			'paste'  => array( 'convert', 'ask', 'off' ),
+			'plain'  => array( 'ask', 'off' ),
+			'digits' => array( 'keep', 'devanagari' ),
+		);
+		$settings = array();
+		foreach ( $allowed as $key => $values ) {
+			$value            = isset( $saved[ $key ] ) ? (string) $saved[ $key ] : '';
+			$settings[ $key ] = in_array( $value, $values, true ) ? $value : $values[0];
+		}
+		return $settings;
 	}
 
 	/**

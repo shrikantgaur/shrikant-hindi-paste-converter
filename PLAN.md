@@ -109,6 +109,17 @@ UI design (8 screens, Classic Editor included): https://claude.ai/artifact/TJLeA
 - Fixed: a half nukta letter (`¶+`, फ़्) came out halant-then-nukta; Unicode wants nukta first (found by the round-trip test).
 - `node tests/run.js`: 62 rules, corpus 100 %, 24 reverse cases, round trip of the 4 stories (same keys as typed) and of 192 single words (unique words from the SK ePaper Pro Hindi translation), 25 detection cases, 14 font names: all pass.
 
+### Day 3 notes (2026-12-25)
+
+- `assets/js/editor.js`, loaded only on the post edit screen (`enqueue_block_editor_assets` + screen base `post`). It listens for paste in the capture phase, on the page and inside the editor iframe (WP 7.x).
+- Reads the pasted HTML and finds each piece of text set in Kruti Dev: inline style, `<font face>`, and Word's `<style>` rules (MsoNormal, headings, classes; `mso-ascii-font-family` wins). Only those pieces are converted; English in Calibri/Arial stays as it is. A word that Word splits across two spans is joined first.
+- Then it hands the changed HTML back to the editor as a new paste, so headings, bold, lists and links are made by WordPress itself.
+- Skipped: code and preformatted blocks, inputs, setting "paste" = off. Chanakya and other legacy fonts: pasted as they are, with a warning snackbar.
+- Title: converted like the content. If the URL slug was made from the Kruti Dev title (compared with the title before the paste, the saved title, and the pasted text), a draft or pending post gets a fresh slug; a published post keeps its URL and shows a notice.
+- Snackbar "Kruti Dev text converted to Unicode Hindi." with Undo (puts back the blocks and title from before the paste; falls back to the editor's undo if something changed since).
+- Fixed: the slug was not cleared when the title was emptied before pasting; the saved title is now one of the candidates.
+- `tests/paste/playground.js` with fixtures (Word with Kruti + English spans, Word with Kruti as the default font, Google Docs, Chanakya, English, title). Passed on WP 7.2 / PHP 8.3 and WP 6.3 / PHP 7.4 with WP_DEBUG, no JS errors.
+
 ### readme FAQ to write (Day 7)
 
 - I type in the Kruti / Remington layout. Can I type straight into WordPress? (Not yet: use Windows' "Hindi Traditional (Remington)" keyboard or Google Input Tools.)
