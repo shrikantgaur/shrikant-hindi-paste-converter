@@ -19,9 +19,24 @@ Small Hindi newspapers and news portals still type news in **Kruti Dev 010** (or
 6. **Converter page.** Tools → Hindi Converter, for everyone who can write posts: Kruti Dev → Unicode, and Unicode → Kruti Dev for the print desk, with Copy buttons.
 7. **Nothing leaves the browser.** Conversion is plain JavaScript in the editor: no server calls, no external services, no tracking.
 
+### Also in 1.0 (from the "what can still go wrong" review, 2026-12-25)
+
+1. **Slug fix.** If a draft was saved before the title was converted, WordPress built the URL from the Kruti Dev title (`/fnyyh-esa-ckfj'k/`). When the title is converted and the slug still matches the old Kruti title, make a new slug from the Unicode title. Drafts only: a published post's URL is never changed.
+2. **Every text field on the post screen.** Reporters also paste into the excerpt, tags, image caption and alt text (media modal), and Yoast / Rank Math SEO title and description. Detect Kruti Dev on paste in these plain fields too and show a small "Convert?" button next to the field (never change them silently).
+3. **Missing characters in Unicode → Kruti Dev.** Some letters have no Kruti Dev glyph (क़ ख़ ग़ ज़ ड़-variants, फ़, ऑ, ॅ, some conjuncts). Never drop them silently: use the closest glyph, then say "3 characters have no Kruti Dev form; the closest one was used" and highlight them in the output.
+4. **Other legacy fonts.** Recognise Chanakya, Walkman-Chanakya, Shusha and other known legacy Hindi fonts by name. Do not convert them as Kruti Dev: show "Chanakya is not supported yet" and leave the text as it is.
+5. **"Report a wrong conversion".** On the Tools page and in the popup: copies the input, the output and the plugin version to the clipboard, with the support-forum link. The plugin sends nothing by itself, so the "nothing leaves the browser" promise stays true.
+6. **Never convert code, links or addresses.** Skip code blocks, `<code>`, `<pre>`, URLs, email addresses, @handles and #hashtags, even when the detection says Kruti Dev.
+
 ### Not in 1.0
 
-Chanakya / Walkman-Chanakya, Shusha and other legacy fonts; bulk conversion of old posts (preview + revision for undo); a front-end converter block/shortcode. Decide after 1.0 based on support requests and downloads.
+- **Chanakya / Walkman-Chanakya, Shusha** and other legacy fonts (1.0 only recognises them and says so).
+- **Remington (Kruti) typing mode.** Many older typists only know the Kruti/Remington layout and will type straight into WordPress. Probably the most common support question; a candidate paid feature. In 1.0: FAQ pointing to Windows' "Hindi Traditional (Remington)" keyboard or Google Input Tools.
+- **Bulk conversion of old posts** (preview, revision for undo). Some sites load a Kruti Dev web font in their theme, so old posts look right on screen while Google and site search see gibberish. Probably the most valuable v2 feature. After converting, the theme's Kruti Dev font has to go, or Unicode text shows wrong: the tool must say so.
+- **Page builders** (Elementor, tagDiv Composer, WPBakery) have their own text editors; 1.0 does not hook into them.
+- A front-end converter block/shortcode.
+
+Decide after 1.0 based on support requests and downloads.
 
 ## How it works
 
@@ -59,7 +74,10 @@ UI design (8 screens, Classic Editor included): https://claude.ai/artifact/TJLeA
 
 - `tests/corpus/`: pairs `name.kruti.txt` + `name.unicode.txt`. Goal: 30–50 real news stories (politics, crime, sport, names, places, numbers, dates).
 - `tests/run.js` (Node, no dependencies): converts each story, reports character accuracy and the first differences. Gate: **≥ 99.5 %** overall, 100 % on the rules list above.
-- Round-trip check: Unicode → Kruti Dev → Unicode must give the same text.
+- Round-trip check: Unicode → Kruti Dev → Unicode must give the same text (apart from the characters Kruti Dev cannot show, which must be reported).
+- **Sources to test the paste from** (the clipboard HTML differs): MS Word (Windows + Mac), **WPS Office**, **LibreOffice Writer**, Google Docs (a .docx uploaded with Kruti Dev text), WhatsApp Web/Desktop, Notepad, and **PDFs made in PageMaker/CorelDraw** (usually no font name, sometimes broken matra order: treat as plain text and keep such samples in the corpus).
+- **Font versions:** check that Kruti Dev 010, 011, 016 and 040 and DevLys 010 really share one layout before treating them the same; add each name found to the detection list.
+- **Must stay untouched:** code, URLs, emails, @handles, #hashtags, and text in English or Unicode Hindi in the same paragraph.
 - Real files from a newspaper desk are the best test data; synthetic text alone is not enough.
 
 ## Days
@@ -67,11 +85,23 @@ UI design (8 screens, Classic Editor included): https://claude.ai/artifact/TJLeA
 | Day | Work | Done when |
 |---|---|---|
 | 1 | Plugin skeleton; `converter.js` Kruti Dev → Unicode; test runner; first corpus | Corpus ≥ 99.5 %, rules list passes |
-| 2 | Unicode → Kruti Dev; `looksLikeKruti()`; curly quotes, dashes, digits; round-trip tests | Round trip clean; detection right on Kruti and on normal Hindi/English |
-| 3 | Block editor: paste from Word/Docs HTML with font runs, mixed English, title field, Undo snackbar | Word file pasted → correct Unicode, English untouched, Undo restores |
-| 4 | Plain-text detection notice; toolbar items; editor ⋮ popup; Classic Editor (Visual + Text) | All paths work in both editors |
-| 5 | Tools page (both directions, Copy); Settings → Writing section + Plugins "Settings" link; Hindi translation; PHPCS; Plugin Check; WP 6.3 → 7.2, PHP 7.4 → 8.4 with WP_DEBUG | All checks clean; a Contributor sees the converter but not the settings |
-| 6 | readme (privacy: no outbound requests), screenshots, banner + icon, a dismissible SK ePaper Manager link on the plugin's own page only, zip, submit | Submitted to WordPress.org |
+| 2 | Unicode → Kruti Dev with the missing-character report; `looksLikeKruti()`; legacy-font names (Kruti versions, DevLys, Chanakya, Shusha…); skip code/URLs/emails/handles; curly quotes, dashes, digits; round-trip tests | Round trip clean; detection right on Kruti, normal Hindi and English; unsupported fonts left alone |
+| 3 | Block editor: Word/Docs paste with font runs, mixed English, title field, slug fix, Undo snackbar | Word file pasted → correct Unicode, English untouched, slug follows the converted title, Undo restores |
+| 4 | Plain-text ask notice; other post-screen fields (excerpt, tags, media caption/alt, Yoast/Rank Math) with "Convert?"; toolbar items; editor ⋮ popup | Every field a reporter pastes into is covered |
+| 5 | Classic Editor: "क ▾" button, paste, notice with Undo, Text-tab quicktag, ask-first for plain text; the paste-source matrix (Word, WPS, LibreOffice, Docs, WhatsApp, PDF) | All sources tested in both editors |
+| 6 | Tools page (both directions, Copy, "Report a wrong conversion"); Settings → Writing section + Plugins "Settings" link; Hindi translation; PHPCS; Plugin Check; WP 6.3 → 7.2, PHP 7.4 → 8.4 with WP_DEBUG | All checks clean; a Contributor sees the converter but not the settings |
+| 7 | readme with privacy (no outbound requests) and FAQ (below), screenshots, banner + icon, the dismissible SK ePaper Manager link on the Tools page, zip, submit | Submitted to WordPress.org |
+
+### readme FAQ to write (Day 7)
+
+- I type in the Kruti / Remington layout. Can I type straight into WordPress? (Not yet: use Windows' "Hindi Traditional (Remington)" keyboard or Google Input Tools.)
+- My old posts are in Kruti Dev and look fine on my site. Should I convert them? (Yes for Google and search; bulk conversion is planned; remove the theme's Kruti Dev font afterwards.)
+- It doesn't work in the WordPress mobile app. (The app doesn't run plugin code in the editor: open wp-admin in the phone's browser.)
+- Hindi looks odd on my site after converting. (The theme's font has no Hindi letters: add a Devanagari font such as Noto Sans Devanagari.)
+- My newspaper uses Chanakya or another font. (Recognised, not converted yet; tell us on the forum.)
+- A word came out wrong. (Use "Report a wrong conversion" and paste it on the support forum.)
+- Does it work with Elementor / my news theme's builder? (Not in 1.0; it works in the block editor and Classic Editor.)
+- Does my text go to any server? (No. Everything runs in your browser.)
 
 ## Ground rules
 
