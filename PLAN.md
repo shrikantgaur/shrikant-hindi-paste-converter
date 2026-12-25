@@ -14,9 +14,10 @@ Small Hindi newspapers and news portals still type news in **Kruti Dev 010** (or
 1. **Paste and it's fixed.** Paste from Word or Google Docs into the block editor (or Classic Editor). The Kruti Dev parts become Unicode Hindi on the spot. English words, numbers and links in the same story stay as they are.
 2. **Plain text too.** Text from WhatsApp or Notepad has no font name. The plugin recognises Kruti Dev by its letter patterns and asks: "This looks like Kruti Dev. Convert it?"
 3. **Undo.** After an automatic conversion a snackbar says "Converted from Kruti Dev · Undo".
-4. **Fix text already in a post.** Toolbar button "Kruti Dev → Unicode" for selected text.
-5. **The other way round.** Tools → Hindi Converter: Unicode → Kruti Dev for the print desk, and Kruti Dev → Unicode, with Copy buttons.
-6. **Nothing leaves the browser.** Conversion is plain JavaScript in the editor: no server calls, no external services, no tracking.
+4. **Fix text already in a post.** "Kruti Dev → Unicode" (and back) in the block toolbar's ▾ menu, for the selected text or the whole block.
+5. **Converter without leaving the post.** Editor ⋮ menu → Hindi Converter opens a popup: both directions, Copy, and "Insert into post" (after the selected block).
+6. **Converter page.** Tools → Hindi Converter, for everyone who can write posts: Kruti Dev → Unicode, and Unicode → Kruti Dev for the print desk, with Copy buttons.
+7. **Nothing leaves the browser.** Conversion is plain JavaScript in the editor: no server calls, no external services, no tracking.
 
 ### Not in 1.0
 
@@ -30,8 +31,9 @@ Chanakya / Walkman-Chanakya, Shusha and other legacy fonts; bulk conversion of o
 | Block editor paste | `assets/js/editor.js` | Paste listener in the capture phase on the editor canvas (inside the iframe too). Reads `text/html`; converts only text inside runs whose `font-family` matches Kruti Dev / DevLys; then inserts the result through `wp.blocks.pasteHandler()` so lists, headings and bold survive. Post title field handled separately. |
 | Toolbar button + undo | `assets/js/editor.js` | `wp.richText.registerFormatType` + `RichTextToolbarButton`; snackbar via `core/notices` with an Undo action. |
 | Classic Editor | `assets/js/tinymce.js` | TinyMCE plugin via `mce_external_plugins`, `PastePreProcess`. Also the plain textarea (Text tab). |
-| Converter page | `includes/class-shpc-tools-page.php` | Under Tools. Both directions, Copy buttons, settings on the same page. |
-| Settings | option `shpc_settings` | Convert on paste: on / ask / off. Plain text: ask / off. Digits: keep 0–9 / ०–९. |
+| Editor popup | `assets/js/editor.js` | `PluginMoreMenuItem` in the ⋮ menu opens a `Modal` with the converter; "Insert into post" uses `pasteHandler()` and inserts after the selected block. |
+| Converter page | `includes/class-shpc-tools-page.php` | `add_management_page()`, capability `edit_posts` (Contributor and up). Both directions, Copy buttons. No settings here: administrators see a link to Settings → Writing. The dismissible SK ePaper Manager link lives only on this page. |
+| Settings | `includes/class-shpc-settings.php`, option `shpc_settings` | One section on the core **Settings → Writing** page (`add_settings_section` on `writing`, capability `manage_options`); no new menu. Pasted from Word/Docs: convert with Undo / ask / off. Plain text: ask / off. Digits: keep 0–9 / ०–९. "Settings" action link on the Plugins screen. No promotion on this page. |
 
 ### Conversion rules to get right (Day 1–2)
 
@@ -40,6 +42,18 @@ Chanakya / Walkman-Chanakya, Shusha and other legacy fonts; bulk conversion of o
 - Half letters, conjuncts (क्ष त्र ज्ञ श्र द्ध द्व ह्म …), nukta, chandrabindu, visarga, `A` → `।`.
 - **Word autocorrect:** Word turns `'` and `"` into curly quotes and `-` into dashes. In Kruti Dev those keys are letters (`'` = श, `"` = ष), so the curly versions must be mapped too.
 - Font name variants in pasted HTML: `Kruti Dev 010`, `KrutiDev010`, `Kruti Dev 011`, `DevLys 010`, quoted or not, inside `mso-` styles.
+
+## Where things live
+
+| What | Where | Who sees it |
+|---|---|---|
+| Converter page | Tools → Hindi Converter | Everyone who can write posts |
+| Converter popup | Editor ⋮ menu → Hindi Converter | Same |
+| Toolbar items | Block toolbar ▾ menu | Same |
+| Settings | Settings → Writing, "Hindi Paste Converter" section | Administrators only |
+| SK ePaper Manager link | Tools → Hindi Converter only, dismissible | Everyone on that page |
+
+UI design (6 screens): https://claude.ai/artifact/TJLeA3vzyfuakVrC3ca2Ha
 
 ## Accuracy is the product
 
@@ -55,8 +69,8 @@ Chanakya / Walkman-Chanakya, Shusha and other legacy fonts; bulk conversion of o
 | 1 | Plugin skeleton; `converter.js` Kruti Dev → Unicode; test runner; first corpus | Corpus ≥ 99.5 %, rules list passes |
 | 2 | Unicode → Kruti Dev; `looksLikeKruti()`; curly quotes, dashes, digits; round-trip tests | Round trip clean; detection right on Kruti and on normal Hindi/English |
 | 3 | Block editor: paste from Word/Docs HTML with font runs, mixed English, title field, Undo snackbar | Word file pasted → correct Unicode, English untouched, Undo restores |
-| 4 | Plain-text detection notice; toolbar button; Classic Editor (Visual + Text) | All three paths work in both editors |
-| 5 | Tools page (both directions, Copy, settings); Hindi translation; PHPCS; Plugin Check; WP 6.3 → 7.2, PHP 7.4 → 8.4 with WP_DEBUG | All checks clean |
+| 4 | Plain-text detection notice; toolbar items; editor ⋮ popup; Classic Editor (Visual + Text) | All paths work in both editors |
+| 5 | Tools page (both directions, Copy); Settings → Writing section + Plugins "Settings" link; Hindi translation; PHPCS; Plugin Check; WP 6.3 → 7.2, PHP 7.4 → 8.4 with WP_DEBUG | All checks clean; a Contributor sees the converter but not the settings |
 | 6 | readme (privacy: no outbound requests), screenshots, banner + icon, a dismissible SK ePaper Manager link on the plugin's own page only, zip, submit | Submitted to WordPress.org |
 
 ## Ground rules
