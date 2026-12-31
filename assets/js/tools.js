@@ -18,7 +18,7 @@
 
 	const { __, _n, sprintf } = wp.i18n;
 	const opts = settings || {};
-	const DIGITS = { digits: opts.digits === 'devanagari' ? 'devanagari' : 'keep' };
+	const CONVERT = { digits: opts.digits === 'devanagari' ? 'devanagari' : 'keep', keepEnglish: true };
 	const DOMAIN = 'shrikant-hindi-paste-converter';
 	const FORUM = 'https://wordpress.org/support/plugin/shrikant-hindi-paste-converter/';
 
@@ -74,7 +74,7 @@
 		const k = dir === 'k2u';
 		const missing = [];
 		if ( k ) {
-			output.value = fromHtml && fromHtml.input === input.value ? fromHtml.output : converter.krutiToUnicode( input.value, DIGITS );
+			output.value = fromHtml && fromHtml.input === input.value ? fromHtml.output : converter.krutiToUnicode( input.value, CONVERT );
 		} else {
 			const r = converter.toKruti( input.value );
 			output.value = r.text;
@@ -175,7 +175,7 @@
 			return;
 		}
 		const html = event.clipboardData.getData( 'text/html' );
-		const result = html ? shared.convertHtml( html, DIGITS ) : null;
+		const result = html ? shared.convertHtml( html, CONVERT ) : null;
 		if ( ! result ) {
 			return;
 		}

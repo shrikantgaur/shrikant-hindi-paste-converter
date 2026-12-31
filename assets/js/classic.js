@@ -18,14 +18,14 @@
 
 	const { __, _n, sprintf } = wp.i18n;
 	const opts = settings || {};
-	const DIGITS = { digits: opts.digits === 'devanagari' ? 'devanagari' : 'keep' };
+	const CONVERT = { digits: opts.digits === 'devanagari' ? 'devanagari' : 'keep', keepEnglish: true };
 	const DOMAIN = 'shrikant-hindi-paste-converter';
 	const FORUM = 'https://wordpress.org/support/plugin/shrikant-hindi-paste-converter/';
 	const UNDO_KEY = /Mac|iPhone|iPad/.test( window.navigator.platform || '' ) ? '⌘Z' : 'Ctrl+Z';
 	const ours = new WeakSet();
 	let always = !! opts.always;
 
-	const k2u = ( t ) => converter.krutiToUnicode( t, DIGITS );
+	const k2u = ( t ) => converter.krutiToUnicode( t, CONVERT );
 
 	// Registered shortcodes are never converted ([caption], [gallery]…).
 	// Only known names: in Kruti Dev "[" is a letter key ([k = ख).
@@ -327,7 +327,7 @@
 		if ( closeNotice ) {
 			closeNotice();
 		}
-		const found = shared.inspect( event.clipboardData, DIGITS );
+		const found = shared.inspect( event.clipboardData, CONVERT );
 		if ( ! found ) {
 			return;
 		}
@@ -456,7 +456,7 @@
 		if ( closeNotice ) {
 			closeNotice();
 		}
-		const found = shared.inspect( event.clipboardData, DIGITS );
+		const found = shared.inspect( event.clipboardData, CONVERT );
 		const id = area.id;
 		if ( ! found ) {
 			return;
@@ -647,7 +647,7 @@
 	 * @return {void}
 	 */
 	function onTitlePaste( event, input ) {
-		const found = shared.inspect( event.clipboardData, DIGITS );
+		const found = shared.inspect( event.clipboardData, CONVERT );
 		if ( ! found || found.kind === 'unsupported' ) {
 			return;
 		}

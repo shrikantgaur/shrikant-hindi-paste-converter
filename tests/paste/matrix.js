@@ -27,11 +27,11 @@ let fails = 0;
 const rows = [];
 
 ( async () => {
-	const browser = await chromium.launch();
+	const browser = await chromium.launch( { channel: process.env.CHANNEL } );
 	const page = await ( await browser.newContext( { viewport: { width: 1400, height: 1000 } } ) ).newPage();
 	const jsErr = [];
 	page.on( 'pageerror', ( e ) => jsErr.push( e.message ) );
-	page.on( 'console', ( m ) => m.type() === 'error' && ! /favicon|Failed to load|ERR_/.test( m.text() ) && jsErr.push( m.text().slice( 0, 300 ) ) );
+	page.on( 'console', ( m ) => m.type() === 'error' && ! /favicon|Failed to load|ERR_|Permissions policy violation/.test( m.text() ) && jsErr.push( m.text().slice( 0, 300 ) ) );
 	await page.goto( 'https://playground.wordpress.net/?mode=seamless#' + encodeURIComponent( JSON.stringify( blueprint ) ), { timeout: 120000 } );
 	let wp;
 	for ( let i = 0; i < 300 && ! wp; i++ ) {
@@ -150,6 +150,10 @@ const rows = [];
 			const out = rows.find( ( r ) => r[ 0 ] === c && r[ 1 ] === where )[ 2 ];
 			const text = out.replace( /<[^>]+>/g, ' ' ).replace( /&nbsp;/g, ' ' ).replace( /\s+/g, ' ' );
 			const missing = c.expect.filter( ( e ) => ! text.includes( e ) );
+			// "lines": two texts with a line break between them.
+			if ( c.lines && ! new RegExp( c.lines[ 0 ] + '\\s*(<br[^>]*>|\\n)\\s*' + c.lines[ 1 ] ).test( out ) ) {
+				missing.push( c.lines.join( ' ⏎ ' ) );
+			}
 			const left = LEFTOVER.test( text );
 			const ok = ! missing.length && ! left;
 			if ( ! ok ) {

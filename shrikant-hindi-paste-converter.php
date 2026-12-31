@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Shrikant Hindi Paste Converter
  * Description:       Paste Kruti Dev text from Word into WordPress and it becomes Unicode Hindi. Converts both ways, right in your browser.
- * Version:           1.0.0
+ * Version:           1.0.1
  * Requires at least: 6.3
  * Requires PHP:      7.4
  * Author:            Shri Kant Gaur
@@ -17,7 +17,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'SHPC_VERSION', '1.0.0' );
+define( 'SHPC_VERSION', '1.0.1' );
 define( 'SHPC_FILE', __FILE__ );
 define( 'SHPC_PATH', plugin_dir_path( __FILE__ ) );
 define( 'SHPC_URL', plugin_dir_url( __FILE__ ) );

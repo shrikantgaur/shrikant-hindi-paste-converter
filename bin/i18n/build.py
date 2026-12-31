@@ -31,6 +31,8 @@ DOMAIN = 'shrikant-hindi-paste-converter'
 PHP = ['shrikant-hindi-paste-converter.php', 'uninstall.php'] + sorted('includes/' + f for f in os.listdir(os.path.join(ROOT, 'includes')) if f.endswith('.php') and f != 'index.php')
 JS = sorted('assets/js/' + f for f in os.listdir(os.path.join(ROOT, 'assets/js')) if f.endswith('.js'))
 HEADER_STRINGS = ['Shrikant Hindi Paste Converter', 'Paste Kruti Dev text from Word into WordPress and it becomes Unicode Hindi. Converts both ways, right in your browser.']
+with open(os.path.join(ROOT, 'shrikant-hindi-paste-converter.php'), encoding='utf-8') as f:
+    VERSION = re.search(r'^ \* Version: *(\S+)', f.read(), re.M).group(1)
 PLURALS = {'hi_IN': 'nplurals=2; plural=(n != 1);'}
 PH = re.compile(r'%(?:\d+\$)?[sd]|%%')
 
@@ -114,7 +116,7 @@ def extract():
 def header(locale=None):
     now = datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M+0000')
     h = [
-        'Project-Id-Version: Shrikant Hindi Paste Converter 1.0.0',
+        'Project-Id-Version: Shrikant Hindi Paste Converter ' + VERSION,
         'Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/shrikant-hindi-paste-converter/',
         'POT-Creation-Date: ' + now,
         'MIME-Version: 1.0',

@@ -76,4 +76,31 @@ module.exports = [
 	[ "d‚iksZjs'ku", 'कॉर्पोरेशन', 'ॉ key' ],
 	[ "dkWiksZjs'ku", 'कॉर्पोरेशन', 'kW (ा + ॅ) becomes one ॉ' ],
 	[ 'MkWDVj', 'डॉक्टर', 'kW after another letter' ],
+	// Keys of ready-made signs: ि, ी with ं or the reph.
+	[ 'Çgnw', 'हिंदू', 'Ç = िं' ],
+	[ 'Çlg', 'सिंह', 'Ç = िं before स' ],
+	[ 'xeÊ', 'गर्मी', 'Ê = ी + reph' ],
+	[ 'HkrÊ', 'भर्ती', 'Ê after त' ],
+	[ 'vkÆFkd', 'आर्थिक', 'Æ = ि + reph' ],
+	[ 'okÆ"kd', 'वार्षिक', 'Æ before ष' ],
+	[ 'xÃ', 'गई', 'Ã = ई' ],
+	[ 'Äj', 'घर', 'Ä = घ' ],
+	[ 'Òh', 'भी', 'Ò = भ' ],
+	// Signs typed in another order.
+	[ 'vkWfQl', 'ऑफिस', 'आ + ॅ becomes ऑ' ],
+	[ 'lokZsPp', 'सर्वोच्च', 'े typed after the reph joins ा' ],
+	[ 'eas', 'में', 'ं typed before े' ],
+	[ 'iszl', 'प्रेस', 'े typed before ्र' ],
+	[ 'yMk+bZ', 'लड़ाई', 'nukta typed after ा' ],
+	// "@" is "/" in Kruti Dev.
+	[ 'i{k@fooj.k', 'पक्ष/विवरण', 'slash, not an email address' ],
+	[ 'fu;e@dkj.k', 'नियम/कारण', 'slash, not an email address' ],
+	[ 'fu;e@dkj.kksa', 'नियम/कारणों', 'slash, not an email address' ],
+	[ ';k @fooj.k', 'या /विवरण', 'slash after a space, not an @handle' ],
+	[ 'laidZ info@example.com djsa', 'संपर्क info@example.com करें', 'a real email address' ],
+	[ '@narendra us dgk', '@narendra ने कहा', 'a real @handle' ],
+	// Words that must stay right.
+	[ 'jk"Vªh;', 'राष्ट्रीय', 'ष्ट्र + ी' ],
+	[ 'fo|kfFkZ;ksa', 'विद्यार्थियों', 'ि and reph on the same cluster' ],
+	[ 'iqufuZekZ.k', 'पुनर्निर्माण', 'two rephs' ],
 ];

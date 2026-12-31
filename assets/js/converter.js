@@ -11,7 +11,8 @@
  *    sequence that has a meaning (so "vks" is ओ, not अ + ो).
  *    A half letter followed by the danda key "k" is the full letter
  *    (Kruti Dev draws ख as "[k", स as "L" + "k", and so on).
- * 3. Two things are stored in a different order in Kruti Dev and are moved:
+ * 3. Signs typed in an order that only looks right are put in Unicode order.
+ * 4. Two things are stored in a different order in Kruti Dev and are moved:
  *    - "f" (the ि sign) is typed before its consonant cluster; it goes after it.
  *    - "Z" (the reph, र् on top) is typed after its syllable; it goes before it.
  *
@@ -33,6 +34,10 @@
 	const I_SIGN = '\u093F'; // ि
 	const PRE_I = '\uE001'; // Placeholder for "f" until its consonant is known.
 	const REPH = '\uE000'; // Placeholder for "Z" until its syllable is known.
+	// Keys that are "f" plus a sign on top, all typed before the consonant.
+	const PRE_IN = '\uE002'; // िं
+	const PRE_IR = '\uE003'; // ि + reph
+	const PRE_INR = '\uE004'; // िं + reph
 
 	// Kind of each entry: H = half letter (ends in ्, completed by "k").
 	const HALF = 'H';
@@ -44,16 +49,16 @@
 	const TABLE = [
 		// Independent vowels.
 		[ 'v‚', 'ऑ' ], [ 'vkS', 'औ' ], [ 'vks', 'ओ' ], [ 'vk', 'आ' ], [ 'v', 'अ' ],
-		[ 'b±', 'ईं' ], [ 'bZ', 'ई' ], [ 'b', 'इ' ],
+		[ 'b±', 'ईं' ], [ 'bZ', 'ई' ], [ 'Ã', 'ई' ], [ 'b', 'इ' ],
 		[ 'm', 'उ' ], [ 'Å', 'ऊ' ], [ '_', 'ऋ' ],
 		[ ',s', 'ऐ' ], [ ',', 'ए' ],
 
 		// Consonants: full forms.
-		[ 'd', 'क' ], [ '[k', 'ख' ], [ 'x', 'ग' ], [ '?k', 'घ' ], [ '³', 'ङ' ],
+		[ 'd', 'क' ], [ '[k', 'ख' ], [ 'x', 'ग' ], [ '?k', 'घ' ], [ 'Ä', 'घ' ], [ '³', 'ङ' ],
 		[ 'p', 'च' ], [ 'N', 'छ' ], [ 't', 'ज' ], [ '>', 'झ' ], [ '¥', 'ञ' ],
 		[ 'V', 'ट' ], [ 'B', 'ठ' ], [ 'M', 'ड' ], [ '<', 'ढ' ], [ '.k', 'ण' ],
 		[ 'r', 'त' ], [ 'Fk', 'थ' ], [ 'n', 'द' ], [ '/k', 'ध' ], [ 'u', 'न' ],
-		[ 'i', 'प' ], [ 'Q', 'फ' ], [ 'c', 'ब' ], [ 'Hk', 'भ' ], [ 'e', 'म' ],
+		[ 'i', 'प' ], [ 'Q', 'फ' ], [ 'c', 'ब' ], [ 'Hk', 'भ' ], [ 'Ò', 'भ' ], [ 'e', 'म' ],
 		[ ';', 'य' ], [ 'j', 'र' ], [ 'y', 'ल' ], [ 'G', 'ळ' ], [ 'o', 'व' ],
 		[ "'k", 'श' ], [ '"k', 'ष' ], [ 'l', 'स' ], [ 'g', 'ह' ],
 
@@ -85,6 +90,7 @@
 		[ 'a', 'ं' ], [ '¡', 'ँ' ], [ '%', 'ः' ], [ 'W', 'ॅ' ], [ '~', HALANT ], [ '+', '\u093C' ],
 		[ 'z', '्र' ], [ 'ª', '्र' ], [ 'î', '्य' ], [ 'Ó', '्य' ],
 		[ 'f', PRE_I ], [ 'Z', REPH ], [ '±', 'ं' + REPH ],
+		[ 'Ç', PRE_IN ], [ 'Æ', PRE_IR ], [ 'É', PRE_INR ], [ 'Ê', 'ी' + REPH ],
 
 		// Punctuation and digits.
 		[ 'A', '।' ], [ ']', ',' ], [ '-', '.' ], [ '&', '-' ], [ '@', '/' ], [ '\\', '?' ],
@@ -108,8 +114,42 @@
 	// Signs that follow a cluster in Unicode order.
 	const SIGNS = '[\\u093E-\\u094C\\u0945\\u0901-\\u0903]*';
 
-	const PRE_I_RE = new RegExp( PRE_I + '(' + CLUSTER + ')', 'g' );
+	// What each "f" key adds after its consonant cluster.
+	const PRE_SIGNS = {
+		[ PRE_I ]: I_SIGN,
+		[ PRE_IN ]: I_SIGN + '\u0902',
+		[ PRE_IR ]: I_SIGN + REPH,
+		[ PRE_INR ]: I_SIGN + '\u0902' + REPH,
+	};
+	const PRE_ANY = '[' + Object.keys( PRE_SIGNS ).join( '' ) + ']';
+	const PRE_I_RE = new RegExp( '(' + PRE_ANY + ')(' + CLUSTER + ')', 'g' );
 	const REPH_RE = new RegExp( '(' + CLUSTER + SIGNS + ')' + REPH, 'g' );
+
+	// Two keys that look like one sign when typed together.
+	const JOINED = {
+		'ाे': 'ो', 'ेा': 'ो', 'ाै': 'ौ', 'ैा': 'ौ', 'ाॅ': 'ॉ', 'ॅा': 'ॉ',
+		'आे': 'ओ', 'आै': 'औ', 'आॅ': 'ऑ', 'अा': 'आ', 'अो': 'ओ', 'अौ': 'औ', 'अॉ': 'ऑ',
+	};
+	const JOINED_RE = new RegExp( Object.keys( JOINED ).join( '|' ), 'g' );
+
+	/**
+	 * Put signs typed in another order into Unicode order. In Kruti Dev
+	 * "eas" and "esa" both look like में, but only one is the word में.
+	 *
+	 * @param {string} text Output of readKruti(), before ि and reph are moved.
+	 * @return {string} Text with each letter's signs in Unicode order.
+	 */
+	function orderSigns( text ) {
+		return text
+			// Nukta, then ्र / ्य, come before the vowel sign: ड + ा + ़ is ड़ा, प + े + ्र is प्रे.
+			.replace( /([\u093E-\u094C\u0945\u0901-\u0903]+)\u093C/g, '\u093C$1' )
+			.replace( /([\u093E-\u094C\u0945\u0901-\u0903]+)(\u094D[\u0930\u092F])/g, '$2$1' )
+			// A sign typed after the reph belongs to the same syllable: वा + reph + े is र्वो.
+			.replace( new RegExp( REPH + '+([\u093E-\u094C\u0945\u0901-\u0903]+)', 'g' ), '$1' + REPH )
+			// ं and ँ come after the vowel sign.
+			.replace( /([\u0901\u0902])([\u093E-\u094C\u0945]+)/g, '$2$1' )
+			.replace( JOINED_RE, ( two ) => JOINED[ two ] );
+	}
 
 	/**
 	 * Undo Word's AutoCorrect and other clipboard changes inside Kruti Dev text.
@@ -162,7 +202,141 @@
 	// Parts of a Kruti Dev run that are never converted: web addresses,
 	// email addresses and @handles. (#hashtags cannot be told apart from
 	// "#", which is रु in Kruti Dev, so they are not protected here.)
-	const PROTECT_RE = /(https?:\/\/[^\s]+|www\.[^\s]+|[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+\.[A-Za-z0-9.-]+|(?:^|\s)@[A-Za-z0-9_]{2,})/g;
+	//
+	// "@" is "/" in Kruti Dev and "." is half ण, so "fu;e@dkj.k" is नियम/कारण
+	// and not an address. An address must end in something like a real domain
+	// ending: ण (".k") and ण् + व/म (".o", ".e") are Hindi.
+	const EMAIL = '[A-Za-z0-9._+-]{1,64}@(?:[A-Za-z0-9-]+\\.)+' +
+		'(?:(?![koe])[a-z]{2}|eu|(?![koe])(?=[a-z]*[aeiou])[a-z]{3,}|org|online|edu|email|xyz|COM|ORG|NET|IN)(?=A?(?:$|[^A-Za-z0-9;\'{[|=`~}/+]))';
+	const PROTECT_RE = new RegExp( '(https?:\\/\\/[^\\s]+|www\\.[^\\s]+|' + EMAIL + '|(?:^|\\s)@[A-Za-z0-9_]{2,})', 'g' );
+
+	/**
+	 * Is "@word" a handle such as @narendra, and not a Kruti Dev word after "/"?
+	 *
+	 * @param {string} name The letters after "@".
+	 * @param {string} rest What follows them, up to the next space.
+	 * @return {boolean} True for a handle.
+	 */
+	function isHandle( name, rest ) {
+		// "@fooj.k" (/विवरण) goes on with Kruti Dev keys; a handle ends here.
+		if ( /[A-Za-z0-9;'"[{|=`~}/+\u00A1-\u00FF]/.test( rest.replace( /[\u00BD\u00DF]/g, '' ) ) || KRUTI_WORDS.has( name ) ) {
+			return false;
+		}
+		return /[aeiou]/i.test( name ) ? ! /bZ|kk|[a-z]Z$/.test( name ) : ! krutiShape( name );
+	}
+
+	/**
+	 * Cut text into parts to convert and parts to keep (addresses, handles).
+	 *
+	 * @param {string} src Text.
+	 * @return {Array<{text: string, keep: boolean}>} Parts, in order.
+	 */
+	function splitProtected( src ) {
+		const parts = [];
+		let last = 0;
+		src.replace( PROTECT_RE, function ( match, _group, offset ) {
+			const at = match.search( /@/ );
+			let kept = match;
+			if ( at !== -1 && /^\s*@/.test( match ) ) {
+				// A final "A" is the danda: "@narendraA".
+				kept = match.replace( /([a-z0-9])A$/, '$1' );
+				const rest = src.slice( offset + match.length ).match( /^\S*/ )[ 0 ];
+				if ( ! isHandle( kept.slice( at + 1 ), rest ) ) {
+					return match;
+				}
+			}
+			parts.push( { text: src.slice( last, offset ), keep: false }, { text: kept, keep: true } );
+			last = offset + kept.length;
+			return match;
+		} );
+		parts.push( { text: src.slice( last ), keep: false } );
+		return parts.filter( ( p ) => p.text );
+	}
+
+	// English in text without a font name. Short forms are kept by their shape;
+	// other words only from this list, because most letters are also Kruti Dev
+	// keys. No word here may be a Hindi word in Kruti Dev (tests/run.js checks this with its word lists).
+	const KEEP_WORDS = new Set( (
+		'whatsapp facebook instagram twitter youtube google telegram linkedin internet online offline website mobile android ' +
+		'iphone windows microsoft amazon flipkart netflix paytm video photo email gmail covid corona lockdown vaccine cricket ' +
+		'football olympics world team india indian news live times report update breaking exclusive school college university ' +
+		'hospital police station minister government company limited bank airport metro railway express'
+	).split( ' ' ) );
+	// Short forms that could also be Hindi by their keys (TV is ज्ट), and common
+	// ones that may be followed by the danda key "A" ("BJPA" is "BJP।").
+	const KEEP_SHORT = new Set( (
+		'BJP PM CM MP MLA MLC DM SP SDM DGP DSP CBI ED NIA IAS IPS IMD RBI SBI BSP TMC RSS NDRF CRPF BSF FIR GST PMO CMO ' +
+		'KG GB MB KB TV IPL ODI BCCI ICC NGO CCTV ATM UPI OTP SMS GPS AIIMS ICU WHO UN US UK EVM NEET JEE CBSE UPSC SSC BBC CNN NDTV ANI PTI ' +
+		'MBBS HIV DNA MNS BNS NCB RCB PNB CNG PNG LPG JMM NSG NSA NDA UPA USA CAA CRPC IPC JDU RJD AAP GDP MSP LIC VIP OBC EWS PWD'
+	).split( ' ' ) );
+
+	/**
+	 * Could these capitals be a Hindi word? MSM is डैड, but BJP would be ठश्रच्:
+	 * no word ends in a half letter, starts with a sign or has a danda inside.
+	 *
+	 * @param {string} w Capital letters.
+	 * @return {boolean} True if the keys make a possible word.
+	 */
+	function couldBeHindi( w ) {
+		const signs = '[\\u093E-\\u094C\\u0945\\u0901-\\u0903]';
+		return new RegExp( '^(?:[\\u0905-\\u0914]|' + CLUSTER + ')(?:' + CLUSTER + '|[\\u0905-\\u0914]|(?!' + signs + '{2})' + signs + ')*।?$' ).test( convertKrutiPart( w ) );
+	}
+
+	/**
+	 * Is this run of Latin letters and digits English, not Kruti Dev keys?
+	 *
+	 * @param {string} w Letters, digits and inner hyphens.
+	 * @return {boolean} True to keep it.
+	 */
+	function isEnglishWord( w ) {
+		if ( KEEP_SHORT.has( w ) || KEEP_WORDS.has( w.toLowerCase() ) ) {
+			return true;
+		}
+		// JNU; COVID-19, G20; 5G.
+		return ( /^[A-Z]{2,}$/.test( w ) && ! couldBeHindi( w ) ) || /^(?:[A-Z]{2,}|[B-Z])-?\d+$/.test( w ) || /^\d[GK]$/.test( w );
+	}
+
+	/**
+	 * Cut text without a font name into Kruti Dev and English parts.
+	 *
+	 * @param {string} src Text with nothing to protect.
+	 * @return {Array<{text: string, keep: boolean}>} Parts, in order.
+	 */
+	function splitEnglish( src ) {
+		const parts = [];
+		const add = ( text, keep ) => text && parts.push( { text, keep } );
+		// "&" and "@" are the hyphen and the slash: BJP&dkaxzsl.
+		src.split( /([\s&@]+)/ ).forEach( function ( piece ) {
+			const m = piece.match( /^([¼Þ^]*)([("“‘']*)([A-Za-z0-9]+(?:-[A-Za-z0-9]+)*)([,.:!?)"”’']*)([\]½ß*\\-]*)$/ );
+			let word = m && m[ 3 ];
+			let danda = '';
+			if ( m && /.A$/.test( word ) && ! KEEP_SHORT.has( word ) ) {
+				const base = word.slice( 0, -1 );
+				if ( isEnglishWord( base ) && ( KEEP_SHORT.has( base ) || /[a-z0-9]$/.test( base ) ) ) {
+					word = base;
+					danda = 'A';
+				}
+			}
+			if ( ! m || ! isEnglishWord( word ) ) {
+				add( piece, false );
+				return;
+			}
+			add( m[ 1 ], false );
+			// English punctuation around an English word is kept with it.
+			add( m[ 2 ] + word + ( danda ? '' : m[ 4 ] ), true );
+			add( danda + ( danda ? m[ 4 ] : '' ) + m[ 5 ], false );
+		} );
+		// Join neighbours of the same kind: ि and the reph need their whole word.
+		return parts.reduce( function ( out, p ) {
+			const prev = out[ out.length - 1 ];
+			if ( prev && prev.keep === p.keep ) {
+				prev.text += p.text;
+			} else {
+				out.push( p );
+			}
+			return out;
+		}, [] );
+	}
 
 	/**
 	 * Convert one stretch of Kruti Dev text.
@@ -178,10 +352,12 @@
 		// Half letter + nukta (¶+ for फ़्): Unicode puts the nukta first.
 		out = out.split( HALANT + '\u093C' ).join( '\u093C' + HALANT );
 
+		out = orderSigns( out );
+
 		// ि goes after its consonant cluster.
-		out = out.replace( PRE_I_RE, '$1' + I_SIGN );
+		out = out.replace( PRE_I_RE, ( _all, key, cluster ) => cluster + PRE_SIGNS[ key ] );
 		// A ि with no consonant after it stays as typed.
-		out = out.split( PRE_I ).join( I_SIGN );
+		out = out.replace( new RegExp( PRE_ANY, 'g' ), ( key ) => PRE_SIGNS[ key ] );
 
 		// A doubled reph key is one reph.
 		out = out.replace( new RegExp( REPH + '{2,}', 'g' ), REPH );
@@ -199,6 +375,8 @@
 	 *
 	 * @param {string} text    Text typed in Kruti Dev 010 or DevLys 010.
 	 * @param {Object} options Optional. digits: 'keep' (default) or 'devanagari'.
+	 *                         keepEnglish: true for text without a font name, where
+	 *                         BJP or WhatsApp is English and not Kruti Dev keys.
 	 * @return {string} Unicode Hindi.
 	 */
 	function krutiToUnicode( text, options ) {
@@ -206,25 +384,19 @@
 			return '';
 		}
 		const opts = options || {};
-		let out = '';
-		let last = 0;
-		const src = String( text );
-		// Some typists write ॉ as ा + ॅ (`kW`); it looks the same but search
-		// and spell checkers see another word.
-		const part = ( s ) => convertKrutiPart( s ).replace( /\u093E\u0945/g, '\u0949' );
-		src.replace( PROTECT_RE, function ( match, _group, offset ) {
-			out += part( src.slice( last, offset ) ) + match;
-			last = offset + match.length;
-			return match;
-		} );
-		out += part( src.slice( last ) );
-
-		if ( opts.digits === 'devanagari' ) {
-			out = out.replace( /[0-9]/g, function ( d ) {
-				return String.fromCharCode( 0x0966 + Number( d ) );
-			} );
-		}
-		return out;
+		const convert = function ( s ) {
+			const out = convertKrutiPart( s );
+			return opts.digits === 'devanagari' ? out.replace( /[0-9]/g, ( d ) => String.fromCharCode( 0x0966 + Number( d ) ) ) : out;
+		};
+		return splitProtected( String( text ) ).map( function ( part ) {
+			if ( part.keep ) {
+				return part.text;
+			}
+			if ( ! opts.keepEnglish ) {
+				return convert( part.text );
+			}
+			return splitEnglish( part.text ).map( ( p ) => p.keep ? p.text : convert( p.text ) ).join( '' );
+		} ).join( '' );
 	}
 
 	/*
@@ -264,12 +436,12 @@
 		'ं': 'a', 'ँ': '¡', 'ः': '%', 'ॅ': 'W', '़': '+', '्': '~',
 	};
 	const PUNCT = {
-		'।': 'A', ',': ']', '.': '-', '-': '&', '/': '@', '?': '\\', ';': '(', '(': '¼', ')': '½',
+		'।': 'A', ',': ']', '.': '-', '-': '&', '–': '&', '—': '&', '…': '---', '/': '@', '?': '\\', ';': '(', '(': '¼', ')': '½',
 		'{': '¿', '}': 'À', '=': '¾', '‘': '^', '’': '*', '“': 'Þ', '”': 'ß', '॰': 'Œ', 'ऽ': '·',
 		'०': 'å', '१': 'ƒ', '२': '„', '३': '…', '४': '†', '५': '‡', '६': 'ˆ', '७': '‰', '८': 'Š', '९': '‹',
 	};
 	// No Kruti Dev form: the closest one is used, and the character is reported.
-	const CLOSEST = { ':': '%', '₹': '#-', 'ॐ': 'vkse~', 'ऍ': ',W', 'ॆ': 's', 'ॊ': 'ks', 'ऎ': ',', 'ऒ': 'vks', 'ॄ': '`', 'ऌ': 'y`', 'ॠ': '_' };
+	const CLOSEST = { ':': '%', '₹': '#-', '÷': '@', 'ॐ': 'vkse~', 'ऍ': ',W', 'ॆ': 's', 'ॊ': 'ks', 'ऎ': ',', 'ऒ': 'vks', 'ॄ': '`', 'ऌ': 'y`', 'ॠ': '_' };
 	// Keys that mean something else in Kruti Dev, so the character cannot be kept.
 	const CLASHING = /[A-Za-z%+&*#@_[\]<>|~`^$:₹]/;
 
@@ -432,7 +604,7 @@
 			} else if ( CLOSEST[ ch ] !== undefined ) {
 				missing.push( { char: ch, index: at, replacement: CLOSEST[ ch ] } );
 				out += CLOSEST[ ch ];
-			} else if ( CLASHING.test( ch ) || /[\u0900-\u097F]/.test( ch ) ) {
+			} else if ( CLASHING.test( ch ) || MAP.has( ch ) || /[\u0900-\u097F]/.test( ch ) ) {
 				missing.push( { char: ch, index: at, replacement: ch } );
 				out += ch;
 			} else {
@@ -476,8 +648,9 @@
 	 * @return {number} Score for the word.
 	 */
 	function krutiShape( w ) {
-		// Kruti Dev signs between letters: ' " ; [ { / ? | } = ` ~ or a "." inside a word.
-		if ( /[A-Za-z][;'"[{\/?|}=`~]|[;'"[{\/?|}=`~][A-Za-z]|[a-z]\.[a-z]/.test( w ) ) {
+		// Kruti Dev signs between letters: ' " ; [ { ? | } = ` ~ or a "." inside a word.
+		// "/" is half ध, nearly always followed by k, ; or z (ध, ध्य, ध्र); "and/or" is English.
+		if ( /[A-Za-z][;'"[{?|}=`~]|[;'"[{?|}=`~][A-Za-z]|\/[k;z]|[a-z]\.[a-z]/.test( w ) ) {
 			return 1;
 		}
 		// ा/ो/ौ keys, ई, a reph at the end.
@@ -498,7 +671,7 @@
 	 * @return {number} 0 (surely not) to 1 (surely Kruti Dev).
 	 */
 	function looksLikeKruti( text ) {
-		const src = String( text || '' ).replace( PROTECT_RE, ' ' );
+		const src = splitProtected( String( text || '' ) ).map( ( p ) => p.keep ? ' ' : p.text ).join( '' );
 		if ( /[\u0900-\u097F]/.test( src ) ) {
 			// Already Unicode Hindi (or mixed): leave it to the person.
 			const dev = ( src.match( /[\u0900-\u097F]/g ) || [] ).length;
@@ -574,7 +747,7 @@
 	}
 
 	return {
-		version: '1.0.0',
+		version: '1.0.1',
 		krutiToUnicode,
 		unicodeToKruti,
 		toKruti,

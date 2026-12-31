@@ -4,7 +4,7 @@ Tags: hindi, kruti dev, unicode, devanagari, converter
 Requires at least: 6.3
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -15,6 +15,12 @@ Kruti Dev to Unicode: paste Kruti Dev text from Word and it becomes Unicode Hind
 Many Hindi newspapers and news portals still type their news in **Kruti Dev 010** (or DevLys 010) in MS Word, because the print desk needs it. Kruti Dev is an old font that draws Hindi letters on English keys. Pasted into WordPress, the story shows up as `fnYyh esa ckfj'k` instead of `दिल्ली में बारिश`, and Google and your site search see the same nonsense.
 
 With this plugin the reporter just pastes. The Kruti Dev text becomes proper Unicode Hindi on the spot, and English words, numbers and links in the same story stay as they are.
+
+**[Try the live demo](https://playground.wordpress.net/?mode=seamless&blueprint-url=https://wordpress.org/plugins/wp-json/plugins/v1/plugin/shrikant-hindi-paste-converter/blueprint.json)** - a temporary WordPress site in your browser with sample Kruti Dev text ready to paste. No install and no signup.
+
+Watch how it works (3 minutes, in Hindi):
+
+https://youtu.be/Vr0L6861gLs
 
 = Paste and it's fixed =
 
@@ -59,6 +65,10 @@ With this plugin the reporter just pastes. The Kruti Dev text becomes proper Uni
 3. Optional: change what happens on paste under **Settings → Writing**.
 
 == Frequently Asked Questions ==
+
+= Can I try it before installing? =
+
+Yes. [Open the live demo](https://playground.wordpress.net/?mode=seamless&blueprint-url=https://wordpress.org/plugins/wp-json/plugins/v1/plugin/shrikant-hindi-paste-converter/blueprint.json). It opens a temporary WordPress site with sample Kruti Dev text and short steps in English and Hindi, and disappears when you close the tab. It takes about half a minute to load and works best on a computer.
 
 = Does my text go to any server? =
 
@@ -140,10 +150,23 @@ The "Support forum" and "See it on WordPress.org" links open WordPress.org only 
 
 == Changelog ==
 
+= 1.0.1 =
+* Fixed: words typed with the ready-made keys Ç, Ê, Æ, É, Ã, Ä and Ò (हिंदू, गर्मी, आर्थिक, गई, घर, भी) are now converted.
+* Fixed: signs typed in another order now give the right Unicode (ऑफिस, सर्वोच्च, में, प्रेस, लड़ाई), so search finds these words.
+* Fixed: words with a slash, such as पक्ष/विवरण and नियम/कारण, are no longer taken for an email address.
+* Fixed: two lines separated by Shift+Enter in Word stay on two lines.
+* Fixed: Unicode → Kruti Dev writes – and — as a hyphen and … as three dots, and tells you about ÷ and other characters that Kruti Dev does not have.
+* Fixed: with the "Hindi digits" setting, digits inside web addresses are no longer changed.
+* Improved: in text from WhatsApp or Notepad, short forms (BJP, PM, COVID-19) and common English words (WhatsApp, YouTube) stay in English.
+* Improved: English text with slashes ("and/or", "his/her") no longer brings up the "Convert?" question.
+
 = 1.0.0 =
 * First release: paste conversion in the block editor and the Classic Editor, ask-first for plain text, Undo, title and URL fix, Convert buttons for post screen fields (excerpt, tags, media, Yoast SEO, Rank Math), toolbar items, Hindi Converter popup and Tools page in both directions, Settings → Writing section.
 
 == Upgrade Notice ==
+
+= 1.0.1 =
+More Kruti Dev words convert correctly, line breaks from Word are kept, and BJP, PM or COVID-19 in WhatsApp text stay in English.
 
 = 1.0.0 =
 First release.

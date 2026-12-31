@@ -31,5 +31,6 @@ module.exports = {
 		[ 'Thanks!', 'not', 'one English word with "ks"' ],
 		[ 'Mr. Sharma said', 'not', 'abbreviation with a dot' ],
 		[ "St. Stephen's College", 'not', 'apostrophe in English' ],
+		[ 'either/or and/or his/her input/output', 'not', 'English with slashes' ],
 	],
 };

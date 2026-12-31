@@ -22,7 +22,7 @@
 	const { createElement: el, Fragment, useState } = wp.element;
 	const { Button, Modal, ExternalLink } = wp.components;
 	const opts = settings || {};
-	const DIGITS = { digits: opts.digits === 'devanagari' ? 'devanagari' : 'keep' };
+	const CONVERT = { digits: opts.digits === 'devanagari' ? 'devanagari' : 'keep', keepEnglish: true };
 	const DOMAIN = 'shrikant-hindi-paste-converter';
 	const FORUM = 'https://wordpress.org/support/plugin/shrikant-hindi-paste-converter/';
 
@@ -129,7 +129,7 @@
 	}
 
 	registerItem( 'shpc/kruti-to-unicode', __( 'Kruti Dev → Unicode', DOMAIN ), function ( value ) {
-		return convertValue( value, ( t ) => converter.krutiToUnicode( t, DIGITS ) );
+		return convertValue( value, ( t ) => converter.krutiToUnicode( t, CONVERT ) );
 	} );
 
 	registerItem( 'shpc/unicode-to-kruti', __( 'Unicode → Kruti Dev', DOMAIN ), function ( value ) {
@@ -238,7 +238,7 @@
 		const [ input, setInput ] = useState( '' );
 		const [ status, setStatus ] = useState( '' );
 		const missing = [];
-		const output = dir === 'k2u' ? converter.krutiToUnicode( input, DIGITS ) : toKruti( input, missing );
+		const output = dir === 'k2u' ? converter.krutiToUnicode( input, CONVERT ) : toKruti( input, missing );
 		const k2u = dir === 'k2u';
 		const hasSelection = !! select( 'core/block-editor' ).getSelectedBlockClientId();
 

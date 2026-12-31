@@ -17,7 +17,7 @@ const steps = [
 ];
 const blueprint = { landingPage: '/wp-admin/', preferredVersions: { php: process.env.PHPV || '8.3', wp: process.env.WPV || 'latest' }, login: true, steps };
 ( async () => {
-	const browser = await chromium.launch();
+	const browser = await chromium.launch( { channel: process.env.CHANNEL } );
 	const page = await ( await browser.newContext( { viewport: { width: 1400, height: 1000 } } ) ).newPage();
 	const jsErr = [];
 	page.on( 'pageerror', ( e ) => jsErr.push( e.message ) );

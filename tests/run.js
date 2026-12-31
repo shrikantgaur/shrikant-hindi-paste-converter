@@ -10,6 +10,8 @@
  *    as missing.
  * 4. Round trip: each corpus story, Unicode → Kruti Dev → Unicode, unchanged.
  * 5. Detection (tests/detect.js) and font names (tests/fonts.js).
+ * 6. English kept in text without a font name (tests/english.js), and no Hindi
+ *    word of the corpus or the word list taken for English.
  */
 'use strict';
 const fs = require( 'fs' );
@@ -147,6 +149,27 @@ fonts.forEach( ( [ family, want ] ) => {
 } );
 console.log( `Font names: ${ fonts.length - fontFails }/${ fonts.length } pass` );
 if ( detFails || fontFails ) {
+	failed = true;
+}
+
+// 6. English in text without a font name.
+const english = require( './english.js' );
+const keep = { keepEnglish: true };
+let engFails = 0;
+english.forEach( ( [ kruti, want, note ] ) => {
+	const got = krutiToUnicode( kruti, keep );
+	if ( got !== want ) {
+		engFails++;
+		console.log( `  FAIL english "${ note }": ${ kruti } -> ${ got } (want ${ want })` );
+	}
+} );
+const hindi = stories.reduce(
+	( all, f ) => all.concat( fs.readFileSync( path.join( dir, f.replace( '.kruti.', '.unicode.' ) ), 'utf8' ).match( /[\u0900-\u097F]+/g ) ),
+	words
+);
+const taken = hindi.map( unicodeToKruti ).filter( ( k ) => krutiToUnicode( k, keep ) !== krutiToUnicode( k ) );
+console.log( `English kept: ${ english.length - engFails }/${ english.length } pass, Hindi words taken for English: ${ taken.length } of ${ hindi.length }` );
+if ( engFails || taken.length ) {
 	failed = true;
 }
 

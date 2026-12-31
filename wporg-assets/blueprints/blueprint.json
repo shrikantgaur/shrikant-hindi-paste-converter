@@ -1,0 +1,37 @@
+{
+	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
+	"meta": {
+		"title": "Shrikant Hindi Paste Converter",
+		"description": "Paste Kruti Dev text into a WordPress post and see it become Unicode Hindi.",
+		"author": "shrikantgaur",
+		"categories": [
+			"Editor",
+			"Publishing"
+		]
+	},
+	"landingPage": "/wp-admin/post.php?post=100&action=edit",
+	"preferredVersions": {
+		"php": "8.2",
+		"wp": "latest"
+	},
+	"features": {
+		"networking": true
+	},
+	"steps": [
+		{
+			"step": "login",
+			"username": "admin",
+			"password": "password"
+		},
+		{
+			"step": "setSiteOptions",
+			"options": {
+				"blogname": "Dainik Samachar"
+			}
+		},
+		{
+			"step": "runPHP",
+			"code": "<?php\nrequire_once '/wordpress/wp-load.php';\n$content = <<<'PHPEND'\n<!-- wp:heading {\"level\":3} -->\n<h3 class=\"wp-block-heading\">1. Copy and paste</h3>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph -->\n<p>Select the text below, copy it, and paste it into the empty line under it. Then click <strong>Convert</strong>.<br>नीचे का टेक्स्ट कॉपी करके उसके नीचे की खाली लाइन में पेस्ट करें, फिर <strong>Convert</strong> दबाएँ।</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>ubZ fnYyhA jkt/kkuh esa 'kqØokj lqcg ls ckfj'k gks jgh gSA ekSle foHkkx ds vuqlkj vxys 48 ?kaVksa esa gYdh ls e/;e ckfj'k gks ldrh gSA</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p></p>\n<!-- /wp:paragraph -->\n\n<!-- wp:heading {\"level\":3} -->\n<h3 class=\"wp-block-heading\">2. Fix text that is already in a post</h3>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph -->\n<p>Click the text below. In its toolbar open <strong>▾</strong> (More) and choose <strong>Kruti Dev → Unicode</strong>.<br>नीचे के टेक्स्ट पर क्लिक करें, टूलबार में <strong>▾</strong> खोलकर <strong>Kruti Dev → Unicode</strong> चुनें।</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>fnYyh esa ckfj'k</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:heading {\"level\":3} -->\n<h3 class=\"wp-block-heading\">3. Try your own text</h3>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph -->\n<p>Paste a Kruti Dev story from Word here, or open <strong>Tools → Hindi Converter</strong> in the menu on the left.<br>Word से अपनी Kruti Dev खबर यहाँ पेस्ट करें, या बाईं ओर मेनू में <strong>Tools → Hindi Converter</strong> खोलें।</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p></p>\n<!-- /wp:paragraph -->\nPHPEND;\nwp_insert_post( wp_slash( array( 'import_id' => 100, 'post_type' => 'post', 'post_status' => 'draft', 'post_author' => 1, 'post_title' => 'Try the Hindi Paste Converter', 'post_content' => $content ) ) );\nupdate_user_meta( 1, 'wp_persisted_preferences', array( 'core/edit-post' => array( 'welcomeGuide' => false, 'fullscreenMode' => false ), 'core' => array( 'welcomeGuide' => false, 'fullscreenMode' => false, 'enableChoosePatternModal' => false ), '_modified' => '2026-01-01T00:00:00.000Z' ) );\n"
+		}
+	]
+}

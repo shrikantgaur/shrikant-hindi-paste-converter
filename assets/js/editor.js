@@ -27,7 +27,7 @@
 	const { createElement: el, useState } = wp.element;
 	const { Popover, Button, CheckboxControl } = wp.components;
 	const opts = settings || {};
-	const DIGITS = { digits: opts.digits === 'devanagari' ? 'devanagari' : 'keep' };
+	const CONVERT = { digits: opts.digits === 'devanagari' ? 'devanagari' : 'keep', keepEnglish: true };
 	const DOMAIN = 'shrikant-hindi-paste-converter';
 		const CODE_SEL = 'pre, code, .wp-block-code, .wp-block-preformatted, .editor-post-text-editor';
 	const CANVAS_SEL = '.editor-styles-wrapper, .block-editor-block-list__layout, .editor-post-title, .editor-post-title__input, .wp-block-post-title';
@@ -36,7 +36,7 @@
 	// Paste events this script made itself, so it doesn't catch them again.
 	const ours = new WeakSet();
 	const shared = window.shpcPasteHtml;
-	const convertHtml = ( html ) => shared.convertHtml( html, DIGITS );
+	const convertHtml = ( html ) => shared.convertHtml( html, CONVERT );
 	const convertTextNodes = shared.convertTextNodes;
 
 	/*
@@ -108,7 +108,7 @@
 	 * @return {Object|null} Result.
 	 */
 	function inspect( data ) {
-		return shared.inspect( data, DIGITS );
+		return shared.inspect( data, CONVERT );
 	}
 
 	/**
@@ -445,7 +445,7 @@
 			s++;
 		}
 		const middle = b.slice( p, b.length - s );
-		dispatch( 'core/editor' ).editPost( { title: b.slice( 0, p ) + converter.krutiToUnicode( middle, DIGITS ) + b.slice( b.length - s ) } );
+		dispatch( 'core/editor' ).editPost( { title: b.slice( 0, p ) + converter.krutiToUnicode( middle, CONVERT ) + b.slice( b.length - s ) } );
 
 		const old = {};
 		( function mark( blocks ) {
@@ -480,7 +480,7 @@
 			const def = type.attributes[ key ];
 			const value = blk.attributes[ key ];
 			if ( value && ( def.source === 'html' || def.source === 'rich-text' || def.type === 'rich-text' ) ) {
-				changes[ key ] = convertTextNodes( String( value ), ( t ) => converter.krutiToUnicode( t, DIGITS ) );
+				changes[ key ] = convertTextNodes( String( value ), ( t ) => converter.krutiToUnicode( t, CONVERT ) );
 			}
 		} );
 		if ( Object.keys( changes ).length ) {

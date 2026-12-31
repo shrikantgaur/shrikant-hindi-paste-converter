@@ -142,6 +142,8 @@
 	function convertHtml( html, opts ) {
 		const doc = new window.DOMParser().parseFromString( html, 'text/html' );
 		const rules = styleRules( doc );
+		// The font says what is Kruti Dev here, so nothing in it is taken for English.
+		const fontOpts = Object.assign( {}, opts, { keepEnglish: false } );
 		const walker = doc.createTreeWalker( doc.body, 4 /* NodeFilter.SHOW_TEXT */ );
 		const kruti = [];
 		const unsupported = new Set();
@@ -173,7 +175,7 @@
 		}
 		kruti.forEach( function ( node ) {
 			if ( node.nodeValue ) {
-				node.nodeValue = converter.krutiToUnicode( node.nodeValue, opts );
+				node.nodeValue = converter.krutiToUnicode( node.nodeValue, fontOpts );
 			}
 		} );
 
@@ -217,20 +219,20 @@
 	}
 
 	/**
-	 * True if no other text lies between text nodes a and b.
+	 * True if no other text and no line break lies between text nodes a and b.
 	 *
 	 * @param {Node} a Earlier text node.
 	 * @param {Node} b Later text node.
 	 * @return {boolean} Whether b directly follows a.
 	 */
 	function follows( a, b ) {
-		const walker = a.ownerDocument.createTreeWalker( a.ownerDocument.body, 4 );
+		const walker = a.ownerDocument.createTreeWalker( a.ownerDocument.body, 5 /* elements and text */ );
 		walker.currentNode = a;
 		for ( let n = walker.nextNode(); n; n = walker.nextNode() ) {
 			if ( n === b ) {
 				return true;
 			}
-			if ( n.nodeValue ) {
+			if ( n.nodeValue || n.nodeName === 'BR' ) {
 				return false;
 			}
 		}
@@ -247,7 +249,11 @@
 		let out = '';
 		root.childNodes.forEach( function ( n ) {
 			if ( n.nodeType === 3 ) {
-				out += n.nodeValue;
+				// The source line break Word writes after <br> is not a second one.
+				const afterBr = n.previousSibling && n.previousSibling.nodeName === 'BR';
+				out += afterBr ? n.nodeValue.replace( /^[ \t]*\r?\n[ \t]*/, '' ) : n.nodeValue;
+			} else if ( n.nodeName === 'BR' ) {
+				out += '\n';
 			} else if ( n.nodeType === 1 && n.tagName !== 'STYLE' && n.tagName !== 'SCRIPT' ) {
 				const inner = textOf( n );
 				out += BLOCK_TAGS.test( n.tagName ) ? '\n' + inner + '\n' : inner;

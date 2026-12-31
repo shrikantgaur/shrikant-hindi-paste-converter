@@ -21,11 +21,11 @@ let fails = 0;
 const check = ( label, ok, extra ) => { if ( ! ok ) fails++; console.log( ( ok ? '  ok   ' : '  FAIL ' ) + label + ( extra ? '  → ' + extra : '' ) ); };
 
 ( async () => {
-	const browser = await chromium.launch();
+	const browser = await chromium.launch( { channel: process.env.CHANNEL } );
 	const page = await ( await browser.newContext( { viewport: { width: 1400, height: 1000 } } ) ).newPage();
 	const jsErr = [];
 	page.on( 'pageerror', ( e ) => jsErr.push( e.message ) );
-	page.on( 'console', ( m ) => m.type() === 'error' && ! /favicon|Failed to load|ERR_/.test( m.text() ) && jsErr.push( m.text().slice( 0, 300 ) ) );
+	page.on( 'console', ( m ) => m.type() === 'error' && ! /favicon|Failed to load|ERR_|Permissions policy violation/.test( m.text() ) && jsErr.push( m.text().slice( 0, 300 ) ) );
 	await page.goto( 'https://playground.wordpress.net/?mode=seamless#' + encodeURIComponent( JSON.stringify( blueprint ) ), { timeout: 120000 } );
 	let wp;
 	for ( let i = 0; i < 300 && ! wp; i++ ) {

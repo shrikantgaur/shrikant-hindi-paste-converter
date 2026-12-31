@@ -179,6 +179,13 @@ UI design (8 screens, Classic Editor included): https://claude.ai/artifact/TJLeA
 
 - **Settings section redesign**: the section is a card (क badge in the title, highlighted when opened from the Plugins "Settings" link), each choice is a box with a title, one line on what it does and a "Recommended" badge, digits show a sample (अगले 48 घंटे / अगले ४८ घंटे), and "Who can use the converter" lists the site's roles that have `edit_posts` as chips. common.css is loaded on options-writing.php only. Tools test passes on 7.2 and 6.3.
 
+### 1.0.1 (2026-12-31, from the team's task list)
+
+- Ready-made sign keys Ç Ê Æ É Ã Ä Ò; signs typed in another order (`orderSigns()`); addresses told apart from "/" words (`EMAIL`, `isHandle()`); English kept in text without a font name (`keepEnglish`: `KEEP_WORDS`, `KEEP_SHORT`, `isEnglishWord()`); `<br>` never joins two lines; – — … ÷ in Unicode → Kruti Dev.
+- `keepEnglish` is off for text with a font name: there the font says what is Kruti Dev.
+- Tests: `tests/english.js` is new; `tests/paste/matrix` has a Shift+Enter case and a WhatsApp case with English words.
+- Still needed: a real Word file from a newspaper desk.
+
 ### Submitting (the user does this)
 
 1. https://wordpress.org/plugins/developers/add/ → upload `dist/shrikant-hindi-paste-converter-1.0.0.zip`.

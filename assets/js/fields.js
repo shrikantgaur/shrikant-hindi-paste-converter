@@ -19,7 +19,7 @@
 
 	const { __ } = wp.i18n;
 	const opts = settings || {};
-	const DIGITS = { digits: opts.digits === 'devanagari' ? 'devanagari' : 'keep' };
+	const CONVERT = { digits: opts.digits === 'devanagari' ? 'devanagari' : 'keep', keepEnglish: true };
 	const DOMAIN = 'shrikant-hindi-paste-converter';
 
 	/*
@@ -288,7 +288,7 @@
 	 * @return {void}
 	 */
 	function onPaste( event, field, converted ) {
-		const found = shared.inspect( event.clipboardData, DIGITS );
+		const found = shared.inspect( event.clipboardData, CONVERT );
 		if ( ! found || found.kind === 'unsupported' ) {
 			return;
 		}
@@ -310,7 +310,7 @@
 						return;
 					}
 					const middle = after.slice( range.start, range.end );
-					const text = converter.krutiToUnicode( middle, DIGITS );
+					const text = converter.krutiToUnicode( middle, CONVERT );
 					const yoast = yoastField( field );
 					if ( yoast && convertYoast( yoast, middle, text ) ) {
 						return;

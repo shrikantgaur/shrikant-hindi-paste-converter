@@ -26,4 +26,8 @@ module.exports = [
 	[ 'मैं IMD', 'eSa IMD', 'IMD', 'English letters are reported' ],
 	[ 'ॐ', 'vkse~', 'ॐ', 'ॐ is written ओम्' ],
 	[ 'क्ष\u200Dत्र', '{k=', '', 'zero-width joiner is dropped' ],
+	[ 'दिल्ली – मुंबई', 'fnYyh & eqacbZ', '', 'en dash becomes the hyphen key' ],
+	[ 'दिल्ली — मुंबई', 'fnYyh & eqacbZ', '', 'em dash becomes the hyphen key' ],
+	[ 'रुको… अभी', '#dks--- vHkh', '', 'ellipsis becomes three dots' ],
+	[ '10 ÷ 2', '10 @ 2', '÷', 'division sign is reported' ],
 ];
