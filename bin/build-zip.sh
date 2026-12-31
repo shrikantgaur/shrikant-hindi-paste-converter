@@ -17,7 +17,7 @@ TMP=$(mktemp -d)
 mkdir -p dist "$TMP/$SLUG"
 rsync -a \
 	--exclude .git --exclude .gitignore --exclude .DS_Store \
-	--exclude PLAN.md --exclude WPORG-REVIEW-CHECKLIST.md \
+	--exclude PLAN.md --exclude README.md --exclude WPORG-REVIEW-CHECKLIST.md \
 	--exclude bin --exclude dist --exclude tests --exclude wporg-assets --exclude node_modules \
 	./ "$TMP/$SLUG/"
 rm -f "dist/$SLUG-$VERSION.zip"
